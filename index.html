@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSIONE OTTO – ESCAPE ROOM DEL NUMERO 8 (v3 – 30/11/2026)</title>
+<!--
+  ESCAPE ROOM «MISSIONE OTTO – IL ROBOT DELLE STELLE» – introduzione del numero 8 – classe prima
+  Versione 3 – 30 novembre 2026: link Wordwall già inseriti, con un gioco diverso per la super missione
+  di Terra e Urano; immagini definitive (nomi in IMMAGINI).
+  Versione 2 – 30 novembre 2026 (rispetto alla v1 del 27/11: barra in alto leggibile anche a finestra ridotta;
+  Marte, super missione: avviso e conto alla rovescia, poi l'immagine della tempesta di sabbia
+  copre le rocce; si risponde in due tempi: quante sono rimaste, quante sono cadute;
+  Giove, super missione: subito prima / subito dopo l'ottavo e infine due posti dopo l'ottavo;
+  Saturno, super missione: numeri più grandi dell'8 e numero che si dice dopo l'8 nel conto alla rovescia).
+  - 8 pianeti, 15 cadetti: i pianeti 1-7 hanno due turni (livello 1 e livello 2), Nettuno è il turno finale.
+  - Funziona senza internet (tranne i pianeti Wordwall: Terra, Urano e il bonus finale).
+  - Le immagini vanno messe NELLA STESSA CARTELLA di questo file, con i nomi indicati in IMMAGINI.
+    Finché un'immagine manca, il gioco usa un disegno sostitutivo.
+  - I link Wordwall si inseriscono dal PANNELLO DELLA MAESTRA (tasto ⚙ in basso a destra o tasto M)
+    oppure qui sotto in LINK_WORDWALL.
+-->
+<style>
+:root{
+  --notte:#0b1236; --notte2:#1b2a6b; --ciano:#22d3ee; --oro:#ffc83d; --oro2:#f59e0b;
+  --rosso:#ef4444; --verde:#22c55e; --blu:#3b82f6; --viola:#8b5cf6; --rosa:#ec4899; --ink:#0f172a;
+  --font:"Arial Rounded MT Bold","Trebuchet MS",Verdana,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);text-transform:uppercase;color:var(--ink);background:var(--notte);-webkit-user-select:none;user-select:none}
+button{font-family:inherit;text-transform:uppercase;cursor:pointer;border:none}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;background-size:cover;background-position:center}
+.screen.on{display:flex}
+.bgSpazio{background-color:var(--notte);
+  background-image:
+    radial-gradient(2px 2px at 30px 40px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 150px 90px,#fff 50%,transparent 51%),
+    radial-gradient(2.5px 2.5px at 200px 200px,#fde68a 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 170px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 60px 120px,#a5f3fc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 120px 20px,#fff 50%,transparent 51%),
+    radial-gradient(circle at 82% 18%,rgba(139,92,246,.45) 0,transparent 38%),
+    radial-gradient(circle at 12% 85%,rgba(34,211,238,.28) 0,transparent 42%),
+    linear-gradient(170deg,#121d52,#070b24);
+  background-size:230px 230px,230px 230px,230px 230px,230px 230px,230px 230px,230px 230px,100% 100%,100% 100%,100% 100%;
+}
+
+/* ---------- pulsanti ---------- */
+.btn{font-size:3.4vh;font-weight:900;padding:1.6vh 3.2vh;border-radius:2.2vh;color:#fff;box-shadow:0 .8vh 0 rgba(0,0,0,.35);letter-spacing:.05em;transition:transform .08s}
+.btn:active{transform:translateY(.5vh);box-shadow:0 .3vh 0 rgba(0,0,0,.35)}
+.btn[disabled]{opacity:.4;cursor:default}
+.verde{background:var(--verde)}.rosso{background:var(--rosso)}.blu{background:var(--blu)}.viola{background:var(--viola)}.rosa{background:var(--rosa)}
+.oro{background:var(--oro);color:var(--ink)}.bianco{background:#fff;color:var(--ink)}.ciano{background:var(--ciano);color:var(--ink)}
+.tondo{width:8vh;height:8vh;border-radius:50%;font-size:4vh;background:#fff;box-shadow:0 .6vh 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;flex:none}
+.big{font-size:4.4vh;padding:2vh 4.4vh}
+.row{display:flex;gap:2.5vh;align-items:center;justify-content:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:2vh;align-items:center;justify-content:center}
+.trema{animation:trema .4s}
+@keyframes trema{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-1.5vh)}40%,80%{transform:translateX(1.5vh)}}
+@keyframes pulsa{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes galleggia{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2vh)}}
+
+/* ---------- immagini e avatar ---------- */
+.avatar{display:flex;align-items:center;justify-content:center;flex:none}
+.avatar img,.avatar svg{max-width:100%;max-height:100%}
+.oblo{border-radius:50%;background:#fff;border:.7vh solid var(--ciano);overflow:hidden;box-shadow:0 0 0 .5vh #334155,0 .8vh 2vh rgba(0,0,0,.45)}
+.oblo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:6%}
+.oblo svg{width:88%;height:88%}
+.schermo img{mix-blend-mode:screen}
+
+/* ---------- copertina ---------- */
+#sIntro{align-items:center;justify-content:center}
+.introBox{background:rgba(15,23,60,.88);border-radius:4vh;padding:3.5vh 5vh;max-width:94vw;box-shadow:0 0 6vh rgba(34,211,238,.35);border:.8vh solid var(--ciano);display:flex;flex-direction:column;align-items:center;gap:2.6vh;color:#fff}
+.titolo{font-size:9vh;font-weight:900;color:#fff;text-align:center;line-height:1;text-shadow:0 .6vh 0 var(--viola),0 0 3vh rgba(34,211,238,.8)}
+.titolo .otto{color:var(--oro)}
+.sottotitolo{font-size:3.6vh;color:var(--ciano);letter-spacing:.2em;margin-top:-1.2vh}
+.introRow{display:flex;gap:3vh;align-items:center}
+.fumetto{background:#fff;color:var(--ink);border:.5vh solid var(--ink);border-radius:3vh;padding:2vh 3vh;font-size:3.3vh;font-weight:900;line-height:1.3;position:relative}
+.fumetto.grande{font-size:3.2vh;max-width:58vw;padding:2.4vh 3.2vh}
+
+/* ---------- mappa ---------- */
+.barraMappa{display:flex;align-items:center;gap:2vh;padding:1.2vh 3vh;background:rgba(5,10,35,.7);color:#fff;height:12vh;flex:none;border-bottom:.4vh solid rgba(34,211,238,.6)}
+.barraMappa .tit{font-size:4.4vh;font-weight:900;flex:1}
+.boxBatt{display:flex;align-items:center;gap:1.4vh;background:rgba(255,255,255,.1);padding:.8vh 1.8vh;border-radius:2vh}
+.boxBatt .lbl{font-size:2.1vh;line-height:1.1;text-align:right}
+.boxBatt svg{height:7vh;width:auto}
+#mapArea{position:relative;flex:1;overflow:hidden}
+#orbite{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sole{position:absolute;left:-24vh;top:50%;transform:translateY(-50%);width:46vh;height:46vh;border-radius:50%;
+  background:radial-gradient(circle,#fff9c4 0,#ffd54f 38%,#ff9800 68%,rgba(255,120,0,0) 72%);filter:drop-shadow(0 0 6vh #ffb300);pointer-events:none}
+.pianeta{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:.6vh solid rgba(255,255,255,.85);background-size:cover;background-position:center;
+  box-shadow:0 0 2.5vh rgba(0,0,0,.6),inset -1.5vh -1.5vh 3vh rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:6vh;padding:0;overflow:visible}
+.pianeta.futura{opacity:.8}
+.pianeta.corrente{animation:pulsa 1.4s infinite;border-color:var(--ciano);box-shadow:0 0 4vh var(--ciano)}
+.pianeta.fatta{border-color:var(--oro);box-shadow:0 0 3.5vh var(--oro)}
+.pianeta .num{position:absolute;top:-1.8vh;left:-1.8vh;width:6vh;height:6vh;border-radius:50%;background:var(--viola);color:#fff;font-size:3.6vh;font-weight:900;display:flex;align-items:center;justify-content:center;border:.45vh solid #fff;z-index:2}
+.pianeta .stato{position:absolute;top:-2.2vh;right:-2.6vh;font-size:4.4vh;z-index:2}
+.pianeta .nome{position:absolute;top:100%;margin-top:1.4vh;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.95);border-radius:1.5vh;padding:.4vh 1.4vh;font-size:2.4vh;font-weight:900;color:var(--ink)}
+.pianeta .pallini{position:absolute;bottom:-1.2vh;left:50%;transform:translateX(-50%);display:flex;gap:.6vh;z-index:2}
+.pianeta .pallini i{width:2.2vh;height:2.2vh;border-radius:50%;background:#334155;border:.3vh solid #fff}
+.pianeta .pallini i.on{background:var(--oro)}
+.anello{position:absolute;left:-38%;top:34%;width:176%;height:34%;border:1vh solid rgba(245,215,150,.95);border-radius:50%;transform:rotate(-16deg);pointer-events:none}
+#razzoMappa{position:absolute;width:8vh;height:12vh;pointer-events:none;transform:translate(-50%,-50%) rotate(35deg);transition:left 1.2s,top 1.2s}
+#razzoMappa svg{width:100%;height:100%;animation:galleggia 1.6s infinite}
+.caschi{display:flex;justify-content:center;gap:.7vh;padding:1vh;background:rgba(5,10,35,.7);flex:none;align-items:center}
+.caschi .c{width:6.6vh;height:6.6vh}
+.caschi .lbl{color:#fff;font-size:2.2vh;margin-right:1vh}
+#btnFineMappa{position:absolute;right:2vh;bottom:2vh}
+
+/* ---------- schermata sfida ---------- */
+.barra{display:flex;align-items:center;gap:1.8vh;padding:1vh 2.5vh;background:rgba(5,10,35,.75);color:#fff;min-height:11vh;flex:none;border-bottom:.4vh solid rgba(34,211,238,.6);position:relative;z-index:2}
+.badgeP{width:8vh;height:8vh;border-radius:50%;background:var(--viola);border:.5vh solid #fff;display:flex;align-items:center;justify-content:center;font-size:4.6vh;font-weight:900;flex:none}
+.hTitolo{font-size:3.6vh;font-weight:900;flex:1 1 auto;min-width:0;line-height:1.1}
+.hTitolo small{display:block;font-size:2.2vh;color:var(--ciano)}
+.perle{display:flex;gap:.8vh}
+.perle i{width:3vh;height:3vh;border-radius:50%;background:#334155;border:.35vh solid #fff}
+.perle i.on{background:var(--oro)}
+.hCadetto{display:flex;align-items:center;gap:1vh;font-size:2.6vh;font-weight:900;background:rgba(255,255,255,.12);padding:.6vh 1.4vh;border-radius:1.6vh}
+.hCadetto svg{width:6vh;height:6vh}
+.hLivello{font-size:3.4vh}
+/* finestra stretta (pagina ridotta o LIM 4:3): la barra lascia spazio al nome della missione */
+@media (max-aspect-ratio: 16/10){
+  .hCadetto .lblCad,.btnBase .lblBase{display:none}
+  .hCadetto{padding:.4vh}
+  .hLivello{font-size:2.6vh}
+  .btnBase{font-size:3.4vh;padding:1vh 1.4vh}
+}
+.btnBase{font-size:2.4vh;padding:1.1vh 1.8vh}
+.istruzione{display:flex;align-items:center;gap:2vh;padding:1.2vh 3vh;flex:none;position:relative;z-index:2}
+.istruzione .avatar{width:11vh;height:11vh}
+.istruzione .fumetto{flex:1}
+#stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;padding:.5vh 2.5vh 1.6vh;min-height:0;z-index:1}
+#deco{position:absolute;right:-10vh;bottom:-12vh;width:46vh;height:46vh;border-radius:50%;background-size:cover;background-position:center;opacity:.35;pointer-events:none;z-index:0}
+.equip{background:var(--oro);color:var(--ink);font-size:2.5vh;font-weight:900;padding:.9vh 2.2vh;border-radius:3vh;box-shadow:0 .5vh 0 rgba(0,0,0,.3);flex:none;text-align:center}
+.tasti{display:flex;gap:1.2vh;flex-wrap:wrap;justify-content:center}
+.tasti button{width:9vh;height:9vh;border-radius:2vh;background:#fff;font-size:5vh;font-weight:900;color:var(--ink);box-shadow:0 .6vh 0 rgba(0,0,0,.35)}
+.tasti button.sbagliato{background:#fecaca}
+.tasti button.giusto{background:var(--verde);color:#fff}
+.scelte button{font-size:4vh;padding:2vh 3.5vh}
+
+/* --- radar --- */
+.buio{position:relative;width:100%;flex:1;min-height:0;border-radius:3vh;border:.6vh solid var(--ciano);overflow:hidden;background:#1e293b;
+  background-image:radial-gradient(circle at 30% 40%,#334155 0,transparent 30%),radial-gradient(circle at 75% 70%,#3f3f5a 0,transparent 35%);touch-action:none}
+.velo{position:absolute;inset:0;z-index:2;pointer-events:none;transition:background .8s}
+.cerchioTorcia{position:absolute;z-index:4;border:.5vh dashed rgba(34,211,238,.8);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.ogg{position:absolute;transform:translate(-50%,-50%);width:11vh;height:12vh;z-index:1;display:flex;align-items:center;justify-content:center}
+.ogg svg{width:100%;height:100%;pointer-events:none}
+.ogg.trovato{z-index:3;filter:drop-shadow(0 0 1.4vh #fef08a)}
+.ogg.ping{z-index:3;animation:ping .5s 5}
+@keyframes ping{0%,100%{opacity:1;filter:drop-shadow(0 0 2vh #f0f)}50%{opacity:.15}}
+.ogg .etich{position:absolute;top:-1vh;right:-1vh;width:5vh;height:5vh;border-radius:50%;background:var(--rosso);color:#fff;font-size:3vh;font-weight:900;display:flex;align-items:center;justify-content:center;border:.35vh solid #fff}
+.ogg.deriva{animation:deriva var(--t) ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translate(-50%,-50%)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))}}
+.ogg.vola{transition:left .9s,top .9s}
+.posto{position:absolute;width:9vh;height:10vh;transform:translate(-50%,-50%);border:.5vh dashed #fff;border-radius:2vh;background:rgba(255,255,255,.12);z-index:1}
+
+/* --- pista --- */
+#pistaBox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;position:relative}
+#pistaSvg{height:100%;max-height:62vh;touch-action:none;overflow:visible}
+.fraseGrande{position:absolute;font-size:5vh;font-weight:900;color:#fff;text-shadow:0 .5vh 0 var(--viola);text-align:center}
+
+/* --- cratere --- */
+.marte{position:relative;width:100%;flex:1;min-height:0;border-radius:3vh;overflow:hidden;border:.6vh solid #fdba74;
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.15) 0,transparent 25%),radial-gradient(circle at 60% 85%,rgba(0,0,0,.18) 0,transparent 20%),linear-gradient(180deg,#f08a5d,#b4441f)}
+.cratere{position:absolute;left:80%;top:60%;width:34vh;height:16vh;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 60%,#3b0d02 0,#6b1d08 55%,#c2410c 75%,#fb923c 100%);box-shadow:0 .8vh 0 #7c2d12,inset 0 1.5vh 2vh rgba(0,0,0,.6);z-index:2}
+.roccia{position:absolute;width:11vh;height:9vh;transform:translate(-50%,-50%);transition:left .9s ease-in,top .9s ease-in,transform .9s,opacity .4s .6s;z-index:3}
+.roccia svg{width:100%;height:100%}
+.roccia.giu{opacity:0}
+.roccia.tornata{filter:drop-shadow(0 0 1.2vh #fde047)}
+.fantasma{position:absolute;width:10vh;height:8vh;transform:translate(-50%,-50%);border:.5vh dashed #fff;border-radius:50%;z-index:2}
+.tempestaSabbia{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s;background:#e9a15f}
+.tempestaSabbia .avatar{position:absolute;inset:0;width:100%;height:100%}
+.tempestaSabbia .avatar img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.tempestaSabbia .avatar svg{width:100%;height:100%}
+.scrittaT{position:relative;font-size:6vh;font-weight:900;color:#fff;text-shadow:0 .5vh 0 #7c2d12,0 0 2vh #7c2d12;background:rgba(124,45,18,.35);padding:1vh 3vh;border-radius:2vh}
+.avvisoTempesta{position:absolute;right:2.5%;top:5%;white-space:nowrap;z-index:6;background:#fff;border:.6vh solid var(--rosso);border-radius:2.4vh;padding:.8vh 2.4vh;display:flex;align-items:center;gap:2vh;font-size:3.2vh;font-weight:900;box-shadow:0 .6vh 0 rgba(0,0,0,.3)}
+.avvisoTempesta b{flex:none;width:8vh;height:8vh;border-radius:50%;background:var(--rosso);color:#fff;font-size:5vh;display:flex;align-items:center;justify-content:center}
+.striscia8{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:7;display:flex;gap:1vh;background:#fff;padding:1.2vh;border-radius:2vh;box-shadow:0 .6vh 0 rgba(0,0,0,.3)}
+.striscia8 i{width:6vh;height:6vh;border-radius:50%;border:.5vh dashed #9a3412}
+.striscia8 i.piena{background:#7c2d12;border-style:solid}
+.somma{position:absolute;left:50%;top:10%;transform:translateX(-50%);background:#fff;border-radius:2vh;padding:1vh 3vh;font-size:5vh;font-weight:900;z-index:6;box-shadow:0 .6vh 0 rgba(0,0,0,.3);white-space:nowrap}
+
+/* --- fila --- */
+.terreno{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6vh;
+  background:linear-gradient(180deg,transparent 0,transparent 72%,#d6a56b 72%,#b07a3f 100%);border-radius:3vh;overflow:hidden}
+.fila{display:flex;align-items:flex-end;gap:1vh}
+.inFila{width:min(10.5vh,calc((100vw - 34vh)/13));aspect-ratio:10/12.5;height:auto;position:relative;padding:0;background:none;animation:entra 1.6s ease-out both}
+.inFila svg{width:100%;height:100%;pointer-events:none}
+.inFila .ord{position:absolute;top:-6.5vh;left:50%;transform:translateX(-50%);background:#fff;border-radius:1.4vh;padding:.3vh 1vh;font-size:3.2vh;font-weight:900;border:.35vh solid var(--viola);white-space:nowrap}
+.inFila.sbagliato{filter:grayscale(.6) brightness(.8)}
+.inFila.giusto{filter:drop-shadow(0 0 1.6vh #fde047)}
+@keyframes entra{from{transform:translateX(var(--da))}to{transform:translateX(0)}}
+.razzoFila{width:13vh;height:20vh;flex:none}
+.razzoFila svg{width:100%;height:100%}
+.freccia{font-size:6vh;color:#fff;align-self:center;margin-bottom:6vh}
+
+/* --- anelli --- */
+#anelli{position:relative;width:100%;flex:1;min-height:0}
+#anelli svg.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.saturno{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);width:20vh;height:20vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1c1,#e0b860 55%,#a4762c);background-size:cover;background-position:center}
+.saturno .anello{left:-45%;width:190%}
+.slot{position:absolute;transform:translate(-50%,-50%);width:10vh;height:10vh;border-radius:50%;background:#fff;border:.6vh solid var(--oro2);font-size:5.2vh;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 .5vh 0 rgba(0,0,0,.35)}
+.slot.vuoto{background:rgba(255,255,255,.2);border-style:dashed;border-color:#fff;color:#fff}
+.slot.lampeggia{animation:lamp .5s 6}
+@keyframes lamp{50%{background:var(--oro);transform:translate(-50%,-50%) scale(1.15)}}
+.slot.otto{background:var(--oro)}
+.slot.toccato{background:var(--verde);color:#fff}
+.tessere{display:flex;gap:2vh;flex:none}
+.tessera{width:10vh;height:10vh;border-radius:2.2vh;background:var(--ciano);font-size:5.4vh;font-weight:900;box-shadow:0 .7vh 0 rgba(0,0,0,.35);color:var(--ink)}
+.tessera.sel{background:var(--oro);transform:translateY(-1.2vh) scale(1.08);outline:.5vh solid #fff}
+
+/* --- finale --- */
+.slotConto{display:flex;gap:1.2vh;flex:none}
+.slotConto div{width:9.5vh;height:9.5vh;border-radius:50%;border:.5vh dashed #fff;color:#fff;font-size:5vh;font-weight:900;display:flex;align-items:center;justify-content:center}
+.slotConto div.pieno{background:var(--oro);color:var(--ink);border-style:solid;border-color:#fff}
+.campo{position:relative;width:100%;flex:1;min-height:0;border-radius:3vh;background:rgba(30,63,168,.35);border:.5vh solid rgba(106,168,255,.8);overflow:hidden}
+.bolla{position:absolute;width:11vh;height:11vh;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a5f3fc 45%,#22d3ee);font-size:6vh;font-weight:900;color:var(--ink);box-shadow:0 0 2vh rgba(165,243,252,.8);padding:0}
+.bolla.giusta{animation:lampBolla .6s infinite}
+@keyframes lampBolla{50%{box-shadow:0 0 0 1.4vh var(--oro)}}
+#sConto{align-items:center;justify-content:center;color:#fff}
+#numConto{font-size:42vh;font-weight:900;line-height:1;text-shadow:0 1.5vh 0 var(--viola),0 0 6vh var(--ciano)}
+#scrittaConto{font-size:5vh;font-weight:900;color:var(--oro)}
+#razzoConto{position:absolute;bottom:2vh;left:50%;width:22vh;height:32vh;transform:translateX(-50%);transition:transform 3.2s cubic-bezier(.5,0,.9,.4)}
+#razzoConto.vola{transform:translate(-50%,-140vh)}
+#razzoConto svg,#razzoConto img{width:100%;height:100%;object-fit:contain}
+
+/* --- fine --- */
+#sFine{align-items:center;justify-content:flex-start;padding:2vh 3vh;gap:1.6vh;color:#fff;overflow:auto}
+#sFine h1{margin:0;font-size:7vh;color:var(--oro);text-shadow:0 .5vh 0 var(--viola)}
+.carte8{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vh;width:min(150vh,96vw)}
+.carta8{background:#fff;color:var(--ink);border-radius:2.4vh;padding:1.4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;min-height:21vh;text-align:center;border:.5vh solid var(--ciano)}
+.carta8 .vis{font-size:9vh;font-weight:900;line-height:1}
+.carta8 .txt{font-size:2.5vh;font-weight:900}
+.pallini8{display:grid;grid-template-columns:repeat(2,3.6vh);gap:.8vh}
+.pallini8 i{width:3.6vh;height:3.6vh;border-radius:50%;background:var(--rosso)}
+
+/* ---------- WW ---------- */
+.wwCard{background:rgba(255,255,255,.95);border-radius:4vh;padding:3vh 5vh;display:flex;flex-direction:column;align-items:center;gap:2.4vh;max-width:90vw}
+.wwImg{width:26vh;height:26vh;border-radius:50%;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:14vh;border:.8vh solid var(--ciano)}
+.avviso{background:#fee2e2;color:#991b1b;font-size:2.4vh;padding:1vh 2vh;border-radius:1.4vh}
+
+/* ---------- overlay, toast ---------- */
+#ovl{position:fixed;inset:0;background:rgba(2,6,23,.7);display:none;align-items:center;justify-content:center;z-index:50}
+#ovl.on{display:flex}
+.carta{background:#fff;border-radius:4vh;padding:3vh 5vh;max-width:92vw;max-height:94vh;overflow:auto;text-align:center;border:1vh solid var(--ciano);box-shadow:0 0 6vh rgba(34,211,238,.5);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
+.carta h2{margin:0;font-size:5vh;color:var(--notte2)}
+.carta p{margin:0;font-size:3.3vh;font-weight:900;line-height:1.3}
+.carta .nota{font-size:2.2vh;font-weight:400;text-transform:none;color:#475569}
+.consigliato{outline:.7vh solid var(--oro);outline-offset:.5vh}
+.consigliato::after{content:" ★";}
+.battGrande svg{width:70vh;max-width:80vw;height:auto}
+.meteore{position:relative;width:80vw;height:34vh;background:#0b1236;border-radius:3vh;overflow:hidden}
+.meteora{position:absolute;font-size:7vh;transition:left 1.1s linear,top 1.1s linear}
+.numeriAllarme{font-size:16vh;font-weight:900;color:var(--viola);line-height:1}
+#toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#fff;border:.7vh solid var(--verde);border-radius:3vh;padding:2vh 4vh;font-size:4vh;font-weight:900;z-index:60;transition:all .25s;display:flex;align-items:center;gap:2vh;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.ko{border-color:var(--rosso)}
+#toast .em{font-size:7vh}
+#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:70}
+.ingranaggio{position:fixed;right:1.5vh;bottom:1.5vh;z-index:40;width:6vh;height:6vh;font-size:3.2vh;opacity:.6}
+.pannello{align-items:stretch;text-transform:none;text-align:left;min-width:70vw}
+.pannello h2{text-transform:uppercase}
+.pannello label{font-size:2.3vh;font-weight:700}
+.pannello input[type=text]{font-size:2.3vh;padding:1vh;border-radius:1vh;border:.3vh solid #94a3b8;width:100%}
+.pannello .vai button{width:6vh;height:6vh;border-radius:1.2vh;font-size:3vh;font-weight:900;background:var(--viola);color:#fff}
+.pannello .btn{font-size:2.4vh;padding:1.2vh 2vh}
+</style>
+</head>
+<body>
+
+<!-- COPERTINA -->
+<section id="sIntro" class="screen bgSpazio on" data-bg="sfondo">
+  <div class="introBox">
+    <div>
+      <div class="titolo">MISSIONE <span class="otto">OTTO</span></div>
+      <div class="sottotitolo" style="text-align:center;margin-top:1vh">IL ROBOT DELLE STELLE</div>
+    </div>
+    <div class="introRow">
+      <div class="avatar oblo" data-img="otto" style="width:30vh;height:30vh"></div>
+      <div class="fumetto grande" id="introMsg">CIAO CADETTI! SONO OTTO, IL ROBOT DELLE STELLE. GUARDATEMI BENE: LA MIA TESTA È UN CERCHIO E LA MIA PANCIA È UN ALTRO CERCHIO, PROPRIO SOTTO. SONO FATTO COME IL NUMERO 8! IL MIO RAZZO SI È ROTTO E LE MIE 8 BATTERIE SONO CADUTE SU 8 PIANETI. MI AIUTATE A RITROVARLE TUTTE?</div>
+      <div class="avatar schermo" data-img="razzoRotto" style="width:20vh;height:28vh"></div>
+    </div>
+    <div class="row">
+      <button class="btn oro big" id="btnAscoltaIntro">🔊 ASCOLTA</button>
+      <button class="btn verde big" id="btnParti">🚀 PARTIAMO!</button>
+      <button class="btn blu big hidden" id="btnContinua">↻ CONTINUA</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA -->
+<section id="sMappa" class="screen bgSpazio" data-bg="sfondo">
+  <div class="barraMappa">
+    <div class="avatar oblo" data-img="otto" style="width:9vh;height:9vh"></div>
+    <div class="tit">IL SISTEMA SOLARE DI OTTO</div>
+    <div class="boxBatt"><span class="lbl">LE BATTERIE<br>DI OTTO</span><span id="battMappa"></span></div>
+  </div>
+  <div id="mapArea"></div>
+  <div class="caschi" id="caschi"></div>
+</section>
+
+<!-- SFIDA -->
+<section id="sSfida" class="screen bgSpazio" data-bg="sfondo">
+  <div id="deco"></div>
+  <header class="barra">
+    <div class="badgeP" id="hNum">1</div>
+    <div class="hTitolo" id="hTitolo"></div>
+    <div class="perle" id="hPerle"></div>
+    <div class="hCadetto" id="hCadetto"></div>
+    <div class="hLivello" id="hLivello"></div>
+    <button class="btn rosa btnBase" id="btnBase" title="CHIAMA LA BASE">📡<span class="lblBase"> CHIAMA LA BASE</span></button>
+    <button class="tondo" id="hMappa" title="TORNA ALLA MAPPA">🗺️</button>
+  </header>
+  <div class="istruzione">
+    <div class="avatar oblo" data-img="otto"></div>
+    <div class="fumetto" id="istr"></div>
+    <button class="tondo" id="btnAscolta" style="width:10vh;height:10vh;font-size:5vh">🔊</button>
+  </div>
+  <main id="stage"></main>
+</section>
+
+<!-- CONTO ALLA ROVESCIA -->
+<section id="sConto" class="screen bgSpazio" data-bg="sfondo">
+  <div id="scrittaConto">TUTTI INSIEME, AD ALTA VOCE!</div>
+  <div id="numConto">8</div>
+  <div id="razzoConto" class="schermo" data-img="razzo"></div>
+</section>
+
+<!-- FINE -->
+<section id="sFine" class="screen bgSpazio" data-bg="sfondo">
+  <h1>MISSIONE COMPIUTA!</h1>
+  <div class="introRow">
+    <div class="avatar oblo" data-img="otto" style="width:16vh;height:16vh"></div>
+    <div class="fumetto grande" id="fineMsg">GRAZIE CADETTI! CON LE MIE 8 BATTERIE IL RAZZO VOLA DI NUOVO. PRIMA DI SALUTARCI, ECCO LA CARTA D'IDENTITÀ DEL NUMERO 8!</div>
+    <button class="tondo" id="btnAscoltaFine" style="width:10vh;height:10vh;font-size:5vh">🔊</button>
+  </div>
+  <div class="carte8" id="carte8"></div>
+  <div class="row">
+    <button class="btn viola big" id="btnBonus">🎁 BONUS: IL MEMORY DELL'8</button>
+    <button class="btn blu big" id="btnFineMappa2">🗺️ MAPPA</button>
+  </div>
+</section>
+
+<div id="ovl"></div>
+<div id="toast"></div>
+<canvas id="coriandoli"></canvas>
+<button class="tondo ingranaggio" id="btnMaestra" title="PANNELLO DELLA MAESTRA (TASTO M)">⚙</button>
+
+<script>
+'use strict';
+/* =====================================================================
+   CONFIGURAZIONE – la maestra può modificare questi valori
+   ===================================================================== */
+const LINK_WORDWALL = {
+  labirinto:  'https://wordwall.net/it/resource/125093533?wwmethod=link&wwref=tjipavxsh1me9vq1mgd7',  // Terra – missione (Inseguimento nel labirinto 1)
+  labirinto2: 'https://wordwall.net/it/resource/125093844?wwmethod=link&wwref=99ampjd209hobsql711t',  // Terra – super missione (Inseguimento nel labirinto 2)
+  aeroplano:  'https://wordwall.net/it/resource/125119527?wwmethod=link&wwref=elxwbaz1vqignhewbtuv',  // Urano – missione (Il surf nello spazio 1)
+  aeroplano2: '',   // Urano – super missione (Aeroplano 2): DA INSERIRE. Se resta vuoto si apre il gioco della missione
+  memory:     'https://wordwall.net/it/resource/125122553?wwmethod=link&wwref=dgx6i6nddj4jg715d41o'   // bonus finale
+};
+const IMMAGINI = {   // file nella stessa cartella di questo HTML (nomi come nella cartella «Escape Room missione otto»)
+  sfondo:'1. sfondo_spazio..png', otto:'2. otto_robot.png', razzoRotto:'3. razzo_rotto.png', razzo:'4. razzo_pronto.png',
+  pianeta1:'5. pianeta_1_mercurio.png', pianeta2:'6. pianeta_2_venere.png', pianeta3:'7. pianeta_3_terra.png', pianeta4:'8. pianeta_4_marte.png',
+  pianeta5:'9. pianeta_5_giove.png', pianeta6:'10. pianeta_6_saturno.png', pianeta7:'11. pianeta_7_urano.png', pianeta8:'12. pianeta_8_nettuno.png',
+  tempesta:'tempesta_sabbia.png'
+};
+
+/* =====================================================================
+   DATI DEI PIANETI
+   ===================================================================== */
+const PIANETI = [
+  {nome:'MERCURIO', sfida:'IL RADAR NEL BUIO',          tipo:'radar',   icona:'🔦', c1:'#d6d0c8', c2:'#6f665d', d:11},
+  {nome:'VENERE',   sfida:'LA PISTA A FORMA DI 8',      tipo:'pista',   icona:'✏️', c1:'#ffe7b0', c2:'#d49433', d:13},
+  {nome:'TERRA',    sfida:'IL LABIRINTO DEI MOSTRI',    tipo:'ww', ww:'labirinto', icona:'👾', c1:'#6fd0ff', c2:'#1b5fc2', d:13},
+  {nome:'MARTE',    sfida:'IL CRATERE',                 tipo:'cratere', icona:'🪨', c1:'#ff9a6b', c2:'#a8341a', d:12},
+  {nome:'GIOVE',    sfida:"L'OTTAVO DELLA FILA",        tipo:'fila',    icona:'👽', c1:'#f6dcb8', c2:'#ad6a35', d:18},
+  {nome:'SATURNO',  sfida:'GLI ANELLI DEL NUMERO',      tipo:'anelli',  icona:'🪐', c1:'#f8e6aa', c2:'#bd8f35', d:15, anello:true},
+  {nome:'URANO',    sfida:'LA NAVICELLA TRA LE NUVOLE', tipo:'ww', ww:'aeroplano', icona:'☁️', c1:'#b8f6ff', c2:'#2aa9c0', d:14},
+  {nome:'NETTUNO',  sfida:'IL CONTO ALLA ROVESCIA',     tipo:'finale',  icona:'🚀', c1:'#7fb2ff', c2:'#1c3aa0', d:14}
+];
+const POS = [[18,62],[25,32],[35,64],[46,32],[57,62],[69,30],[80,64],[91,34]];
+const TOT_CADETTI = 15;
+const ORD = ['PRIMO','SECONDO','TERZO','QUARTO','QUINTO','SESTO','SETTIMO','OTTAVO','NONO','DECIMO','UNDICESIMO','DODICESIMO'];
+const COL_ALIENI = ['#4ade80','#f472b6','#60a5fa','#facc15','#fb923c','#a78bfa','#2dd4bf','#f87171','#a3e635','#38bdf8','#e879f9','#fbbf24'];
+
+/* =====================================================================
+   UTILITÀ
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = a => a[rnd(a.length)];
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+let GEN = 0;                       // cambia a ogni schermata: ferma le animazioni rimaste indietro
+const vivo = g => g===GEN;
+
+// posizioni sparse senza sovrapposizioni (in %), asp = larghezza/altezza del riquadro
+function sparsi(n, asp, dmin, xr=[8,92], yr=[12,88]){
+  for(let tent=0; tent<60; tent++){
+    const P=[]; let k=0, prove=0;
+    while(P.length<n && prove<4000){
+      prove++;
+      const p=[xr[0]+Math.random()*(xr[1]-xr[0]), yr[0]+Math.random()*(yr[1]-yr[0])];
+      if(P.every(q=>Math.hypot((p[0]-q[0])*asp,p[1]-q[1])>=dmin)) P.push(p);
+    }
+    if(P.length===n) return P;
+    dmin*=.92;
+  }
+  return Array.from({length:n},(_,i)=>[10+80*i/Math.max(1,n-1),50]);
+}
+
+/* ---------- stato (salvato nel browser per non perdere i progressi) ---------- */
+const CHIAVE = 'escape8_missione_otto_v1';
+function statoNuovo(){
+  return {turno:0, fatte:[0,0,0,0,0,0,0], allarmi:[false,false], finito:false,
+          voce:true, autoLettura:true, voceOtto:'', links:Object.assign({},LINK_WORDWALL)};
+}
+let S = statoNuovo();
+function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(S)); }catch(e){} }
+function carica(){
+  try{ const t=localStorage.getItem(CHIAVE); if(t){ const o=JSON.parse(t); S=Object.assign(statoNuovo(),o);
+       const l=Object.assign({},LINK_WORDWALL); Object.keys(o.links||{}).forEach(k=>{ if(o.links[k]) l[k]=o.links[k]; }); S.links=l; return true; } }catch(e){}
+  return false;
+}
+const pianetaCorrente = () => { for(let i=0;i<7;i++) if(S.fatte[i]<2) return i; return 7; };
+const cadetto = () => Math.min(S.turno+1, TOT_CADETTI);
+const batterie = () => S.fatte.filter(f=>f>=2).length + (S.finito?1:0);
+
+/* ---------- immagini con sostituto disegnato ---------- */
+const IMG_OK = {};
+function precarica(){
+  Object.entries(IMMAGINI).forEach(([k,nome])=>{
+    const im=new Image(); im.onload=()=>{ IMG_OK[k]=nome; idrata(document); }; im.src=nome;
+  });
+}
+function idrata(root){
+  root.querySelectorAll('[data-img]').forEach(el=>{
+    const k=el.dataset.img, ok=IMG_OK[k];
+    const modo=(ok?'img:':'svg:')+k;
+    if(el.dataset.fatto===modo) return;
+    if(ok) el.innerHTML=`<img src="${ok}" alt="">`;
+    else if(SOSTITUTI[k]) el.innerHTML=SOSTITUTI[k]();
+    else return;
+    el.dataset.fatto=modo;
+  });
+  root.querySelectorAll('[data-ico]').forEach(el=>{ el.style.display = IMG_OK[el.dataset.ico] ? 'none' : ''; });
+  const conBg=[...root.querySelectorAll('[data-bg]')]; if(root.dataset && root.dataset.bg) conBg.push(root);
+  conBg.forEach(el=>{ const ok=IMG_OK[el.dataset.bg]; if(ok){ el.style.backgroundImage=`url("${ok}")`; el.style.backgroundSize='cover'; el.style.backgroundRepeat='no-repeat'; el.style.backgroundPosition='center'; } });
+}
+
+/* =====================================================================
+   DISEGNI SVG
+   ===================================================================== */
+function svgOtto(){
+  return `<svg viewBox="0 0 160 230">
+    <line x1="80" y1="22" x2="80" y2="6" stroke="#475569" stroke-width="5"/><circle cx="80" cy="7" r="7" fill="#ef4444"/>
+    <path d="M30 150 Q8 140 10 118" stroke="#94a3b8" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M130 150 Q152 140 150 118" stroke="#94a3b8" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="10" cy="112" r="9" fill="#22d3ee"/><circle cx="150" cy="112" r="9" fill="#22d3ee"/>
+    <circle cx="80" cy="166" r="56" fill="#cbd5e1" stroke="#475569" stroke-width="5"/>
+    <circle cx="80" cy="166" r="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="4"/>
+    <path d="M80 182 l-12 -12 a8 8 0 0 1 12 -10 a8 8 0 0 1 12 10z" fill="#ef4444"/>
+    <circle cx="80" cy="64" r="44" fill="#e2e8f0" stroke="#475569" stroke-width="5"/>
+    <rect x="46" y="44" width="68" height="36" rx="18" fill="#0f172a"/>
+    <circle cx="66" cy="62" r="9" fill="#22d3ee"/><circle cx="94" cy="62" r="9" fill="#22d3ee"/>
+    <circle cx="68" cy="59" r="3" fill="#fff"/><circle cx="96" cy="59" r="3" fill="#fff"/>
+    <path d="M66 92 Q80 102 94 92" stroke="#475569" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="222" r="8" fill="#475569"/><circle cx="116" cy="222" r="8" fill="#475569"/></svg>`;
+}
+function svgRazzo(rotto=false, fiamma=false){
+  return `<svg viewBox="0 0 100 160">
+    ${fiamma?`<path d="M36 128 Q50 175 64 128Z" fill="#f97316"/><path d="M42 128 Q50 158 58 128Z" fill="#fde047"/>`:''}
+    <g ${rotto?'transform="rotate(-24 50 90)"':''}>
+    <path d="M50 6 Q80 40 72 120 L28 120 Q20 40 50 6Z" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+    <path d="M50 6 Q64 20 68 36 L32 36 Q36 20 50 6Z" fill="#ef4444"/>
+    <circle cx="50" cy="62" r="13" fill="#22d3ee" stroke="#475569" stroke-width="4"/>
+    <path d="M28 92 L10 126 L30 120Z" fill="#8b5cf6" stroke="#475569" stroke-width="3"/>
+    <path d="M72 92 L90 126 L70 120Z" fill="#8b5cf6" stroke="#475569" stroke-width="3"/>
+    <rect x="36" y="118" width="28" height="10" rx="3" fill="#64748b"/>
+    <text x="50" y="104" text-anchor="middle" font-size="22" font-weight="900" fill="#8b5cf6" font-family="Arial">8</text>
+    ${rotto?`<path d="M58 70 L66 82 L60 88 L70 100" stroke="#0f172a" stroke-width="3" fill="none"/>`:''}
+    </g>
+    ${rotto?`<circle cx="30" cy="150" r="10" fill="#94a3b8" opacity=".7"/><circle cx="48" cy="146" r="13" fill="#cbd5e1" opacity=".7"/><circle cx="68" cy="152" r="9" fill="#94a3b8" opacity=".7"/>`:''}</svg>`;
+}
+function svgAlieno(col, occhi=1){
+  const o = occhi===1 ? `<circle cx="50" cy="48" r="13" fill="#fff"/><circle cx="52" cy="50" r="6" fill="#0f172a"/>`
+          : occhi===2 ? `<circle cx="38" cy="48" r="10" fill="#fff"/><circle cx="62" cy="48" r="10" fill="#fff"/><circle cx="40" cy="50" r="5" fill="#0f172a"/><circle cx="64" cy="50" r="5" fill="#0f172a"/>`
+          : `<circle cx="32" cy="50" r="8" fill="#fff"/><circle cx="50" cy="42" r="9" fill="#fff"/><circle cx="68" cy="50" r="8" fill="#fff"/><circle cx="33" cy="51" r="4" fill="#0f172a"/><circle cx="51" cy="43" r="4.5" fill="#0f172a"/><circle cx="69" cy="51" r="4" fill="#0f172a"/>`;
+  return `<svg viewBox="0 0 100 110">
+    <line x1="36" y1="22" x2="28" y2="4" stroke="${col}" stroke-width="4"/><circle cx="28" cy="5" r="5" fill="#fde047"/>
+    <line x1="64" y1="22" x2="72" y2="4" stroke="${col}" stroke-width="4"/><circle cx="72" cy="5" r="5" fill="#fde047"/>
+    <path d="M14 96 Q8 20 50 18 Q92 20 86 96 Q50 106 14 96Z" fill="${col}" stroke="#0f172a" stroke-width="3.5"/>
+    ${o}<path d="M38 72 Q50 82 62 72" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="30" cy="102" rx="10" ry="6" fill="#0f172a"/><ellipse cx="70" cy="102" rx="10" ry="6" fill="#0f172a"/></svg>`;
+}
+function svgRoccia(col='#7c2d12'){
+  return `<svg viewBox="0 0 110 90"><path d="M10 70 Q4 40 26 24 Q44 6 70 14 Q100 22 104 52 Q106 80 74 84 L30 86 Q12 84 10 70Z" fill="${col}" stroke="#2a0e05" stroke-width="4"/>
+    <ellipse cx="42" cy="42" rx="10" ry="7" fill="rgba(0,0,0,.25)"/><ellipse cx="74" cy="60" rx="8" ry="5" fill="rgba(0,0,0,.25)"/><ellipse cx="34" cy="30" rx="14" ry="5" fill="rgba(255,255,255,.25)"/></svg>`;
+}
+function svgCasco(n, stato){
+  const vis = stato==='fatto' ? '#ffc83d' : (stato==='corrente' ? '#22d3ee' : '#334155');
+  const txt = stato==='futuro' ? '#cbd5e1' : '#0f172a';
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#f8fafc" stroke="#475569" stroke-width="5"/>
+    <rect x="20" y="28" width="60" height="44" rx="20" fill="${vis}" stroke="#475569" stroke-width="4"/>
+    <text x="50" y="62" text-anchor="middle" font-size="32" font-weight="900" fill="${txt}" font-family="Arial">${n}</text></svg>`;
+}
+function svgBatteria(n, lampeggia=[]){
+  const w=8*34+16;
+  let s=`<svg viewBox="0 0 ${w+18} 70"><rect x="3" y="3" width="${w}" height="64" rx="12" fill="#0f172a" stroke="#fff" stroke-width="5"/>
+    <rect x="${w+3}" y="22" width="14" height="26" rx="4" fill="#fff"/>`;
+  for(let k=0;k<8;k++){
+    const x=11+k*34, on=k<n, bl=lampeggia.includes(k);
+    s+=`<rect x="${x}" y="11" width="28" height="48" rx="6" fill="${on?'#22c55e':(bl?'#ffc83d':'#1e293b')}" stroke="${on?'#86efac':'#475569'}" stroke-width="3">
+      ${bl?'<animate attributeName="opacity" values="1;.3;1" dur=".8s" repeatCount="indefinite"/>':''}</rect>
+      <text x="${x+14}" y="44" text-anchor="middle" font-size="22" font-weight="900" fill="${on?'#fff':(bl?'#0f172a':'#64748b')}" font-family="Arial">${k+1}</text>`;
+  }
+  return s+'</svg>';
+}
+function svgNavetta(){
+  return `<g><path d="M-16 -8 L8 -8 Q20 0 8 8 L-16 8Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="2" cy="0" r="4" fill="#22d3ee" stroke="#0f172a" stroke-width="1.5"/>
+    <path d="M-12 -8 L-20 -15 L-6 -8Z M-12 8 L-20 15 L-6 8Z" fill="#8b5cf6" stroke="#0f172a" stroke-width="1.5"/>
+    <path d="M-16 -4 L-26 0 L-16 4Z" fill="#f97316"/></g>`;
+}
+function svgTempesta(){   // tempesta di sabbia disegnata (si usa finché manca tempesta_sabbia.png)
+  const vortice=(cx,cy,r,col,dur,verso)=>`<g transform="translate(${cx} ${cy})"><g>
+    <path d="M0 0 m-${r} 0 a${r} ${r} 0 1 1 ${r*1.6} ${r*0.4} a${r*0.75} ${r*0.75} 0 1 0 -${r*1.1} -${r*0.5} a${r*0.45} ${r*0.45} 0 1 1 ${r*0.6} ${r*0.25}"
+      fill="none" stroke="${col}" stroke-width="${(r/6).toFixed(1)}" stroke-linecap="round"/>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="${verso*360}" dur="${dur}s" repeatCount="indefinite"/></g></g>`;
+  let righe='';
+  for(let k=0;k<9;k++){ const y=12+k*22, x=(k*53)%120; righe+=`<path d="M${x} ${y} q60 -10 120 0 t120 0" fill="none" stroke="rgba(255,240,220,.55)" stroke-width="4" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="0" to="-80" dur="${1.2+k%3*.4}s" repeatCount="indefinite"/></path>`; }
+  let granelli=''; for(let k=0;k<70;k++){ granelli+=`<circle cx="${(k*37)%400}" cy="${(k*53)%200}" r="${1+k%3}" fill="rgba(124,45,18,.45)"/>`; }
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="gSab" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#f6c38b"/><stop offset=".6" stop-color="#e39150"/><stop offset="1" stop-color="#b9582a"/></radialGradient></defs>
+    <rect width="400" height="200" fill="url(#gSab)"/>${granelli}
+    ${vortice(80,70,46,'rgba(255,236,210,.8)',3,1)}${vortice(300,130,58,'rgba(255,236,210,.7)',4,-1)}${vortice(210,50,30,'rgba(160,70,30,.55)',2.5,1)}${vortice(130,160,34,'rgba(160,70,30,.5)',3.5,-1)}
+    <g stroke-dasharray="40 40">${righe}</g></svg>`;
+}
+const SOSTITUTI = {
+  tempesta: svgTempesta,
+  otto: svgOtto,
+  razzoRotto(){ return svgRazzo(true,false); },
+  razzo(){ return svgRazzo(false,true); }
+};
+// pianeta disegnato (quando manca l'immagine)
+function stilePianeta(i){ const p=PIANETI[i]; return `background-color:${p.c2};background-image:radial-gradient(circle at 35% 30%,${p.c1},${p.c2} 70%)`; }
+
+/* ---------- suoni (sintetizzati, senza file) ---------- */
+let AC=null;
+function ac(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
+function nota(f,d,tipo='sine',vol=.15,rit=0,f2=null){
+  const a=ac(); if(!a) return;
+  const t=a.currentTime+rit, o=a.createOscillator(), g=a.createGain();
+  o.type=tipo; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.05);
+}
+const SND = {
+  ok(){ nota(523,.15,'triangle'); nota(659,.15,'triangle',.18,.12); nota(784,.15,'triangle',.18,.24); nota(1047,.3,'triangle',.2,.36); },
+  ko(){ nota(260,.22,'sawtooth',.08); nota(200,.3,'sawtooth',.08,.18); },
+  bip(){ nota(1320,.09,'square',.06); nota(1760,.12,'square',.06,.09); },
+  radar(){ [0,.25].forEach(r=>nota(880,.15,'sine',.18,r)); },
+  click(){ nota(1200,.04,'square',.04); },
+  carica(){ nota(300,.6,'sawtooth',.06,0,1200); nota(1568,.3,'triangle',.15,.6); },
+  rotola(){ nota(180,.5,'triangle',.12,0,70); },
+  tic(){ nota(880,.1,'square',.07); },
+  allarme(){ for(let k=0;k<4;k++){ nota(660,.22,'square',.06,k*.5); nota(880,.22,'square',.06,k*.5+.25); } },
+  decollo(){ nota(80,2.5,'sawtooth',.12,0,900); nota(120,2.5,'square',.05,0,1400); },
+  fanfara(){ [523,523,523,659,784,659,784,1047].forEach((f,i)=>nota(f,.22,'triangle',.2,i*.16)); }
+};
+
+/* ---------- la voce di Otto ---------- */
+// Si sceglie la voce migliore presente sul computer. Le più naturali sono quelle di Microsoft Edge (con internet).
+const PREF_VOCI = [/Diego.*Natural/i, /Giuseppe.*Natural/i, /Isabella.*Natural/i, /Elsa.*Natural/i, /italiano.*Natural/i, /^Google italiano$/i, /Federica/i, /Alice/i, /Luca/i, /Cosimo/i, /Elsa/i];
+let VOCI_IT = [];
+const voceDisponibile = () => ('speechSynthesis' in window);
+function caricaVoci(){ try{ VOCI_IT = speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)); }catch(e){ VOCI_IT=[]; } aggiornaAscolta(); }
+function voceOtto(){
+  if(S.voceOtto){ const v=VOCI_IT.find(x=>x.name===S.voceOtto); if(v) return v; }
+  for(const re of PREF_VOCI){ const v=VOCI_IT.find(x=>re.test(x.name)); if(v) return v; }
+  return VOCI_IT[0]||null;
+}
+function aggiornaAscolta(){
+  const on = S.voce && voceDisponibile();
+  ['#btnAscoltaIntro','#btnAscolta','#btnAscoltaFine'].forEach(id=>{ const b=$(id); if(b) b.classList.toggle('hidden', !on); });
+}
+function frasi(t){
+  const pulito = String(t).replace(/[«»"“”]/g,'').replace(/N\.\s*(\d)/g,'numero $1').replace(/:/g,',')
+    .replace(/(\d+)°/g,'$1').replace(/\+/g,' più ').replace(/=/g,' fa ').replace(/[^\p{L}\p{N}\s.,!?'’]/gu,' ')
+    .replace(/\s+/g,' ').trim().toLowerCase();
+  return pulito.split(/(?<=[.!?])\s+/).filter(x=>x.replace(/[.,!?\s]/g,'')).map(x=>x.charAt(0).toUpperCase()+x.slice(1));
+}
+function parla(t, forza=false){
+  if((!S.voce && !forza) || !voceDisponibile() || !t) return;
+  try{
+    speechSynthesis.cancel();
+    const v=voceOtto(), naturale=!!v && /Natural|Online/i.test(v.name);
+    frasi(t).forEach(f=>{
+      const u=new SpeechSynthesisUtterance(f); u.lang='it-IT'; if(v) u.voice=v;
+      u.rate=.92; u.pitch = naturale ? 1 : 1.15;
+      speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+function zitto(){ try{ if(voceDisponibile()) speechSynthesis.cancel(); }catch(e){} }
+if(voceDisponibile()){ caricaVoci(); speechSynthesis.onvoiceschanged=caricaVoci; }
+
+/* ---------- toast, overlay, coriandoli ---------- */
+let toastT=null;
+function toast(em, testo, ko=false, ms=1700){
+  const t=$('#toast'); t.className=ko?'ko':''; t.innerHTML=`<span class="em">${em}</span><span>${testo}</span>`;
+  requestAnimationFrame(()=>t.classList.add('on')); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),ms);
+}
+function ovl(html){ const o=$('#ovl'); o.innerHTML=`<div class="carta">${html}</div>`; o.classList.add('on'); idrata(o); return o; }
+function chiudiOvl(){ $('#ovl').classList.remove('on'); $('#ovl').innerHTML=''; }
+function coriandoli(ms=3500){
+  const c=$('#coriandoli'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ffc83d','#ef4444','#22c55e','#3b82f6','#8b5cf6','#22d3ee','#ec4899'];
+  const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:5+Math.random()*7,a:Math.random()*6,c:pick(cols)}));
+  const fine=performance.now()+ms;
+  (function f(now){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1; x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();});
+    if(now<fine) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })(performance.now());
+}
+
+/* =====================================================================
+   SCHERMATE
+   ===================================================================== */
+function mostra(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); }
+
+/* ---------- copertina ---------- */
+function introInit(){
+  if(carica() && (S.turno>0 || S.finito)) $('#btnContinua').classList.remove('hidden');
+  $('#btnAscoltaIntro').onclick=()=>{ ac(); parla($('#introMsg').textContent); };
+  $('#btnParti').onclick=()=>{ ac(); S=Object.assign(statoNuovo(),{links:S.links,voce:S.voce,autoLettura:S.autoLettura,voceOtto:S.voceOtto}); salva(); vaiMappa(true); };
+  $('#btnContinua').onclick=()=>{ ac(); vaiMappa(); };
+}
+
+/* ---------- mappa ---------- */
+function vaiMappa(primaVolta=false){
+  GEN++; zitto(); chiudiOvl(); mostra('sMappa');
+  $('#battMappa').innerHTML = svgBatteria(batterie());
+  const cur = S.finito ? -1 : pianetaCorrente();
+  // orbite: ellissi centrate sul Sole che passano per ogni pianeta
+  let html=`<div class="sole"></div><svg id="orbite" viewBox="0 0 100 100" preserveAspectRatio="none">`;
+  POS.forEach(p=>{ const ry=75, dy=(p[1]-50)/ry, rx=(p[0]+4)/Math.sqrt(1-dy*dy);
+    html+=`<ellipse cx="-4" cy="50" rx="${rx.toFixed(2)}" ry="${ry}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>`; });
+  html+='</svg>';
+  PIANETI.forEach((p,i)=>{
+    const fatta = i<7 ? S.fatte[i]>=2 : S.finito;
+    const st = fatta ? 'fatta' : (i===cur ? 'corrente' : 'futura');
+    const pall = i<7 ? `<span class="pallini"><i class="${S.fatte[i]>=1?'on':''}"></i><i class="${S.fatte[i]>=2?'on':''}"></i></span>` : '';
+    html+=`<button class="pianeta ${st}" data-i="${i}" data-bg="pianeta${i+1}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;width:${p.d}vh;height:${p.d}vh;${stilePianeta(i)}">
+      ${p.anello?`<span class="anello"></span>`:''}
+      <span class="num">${i+1}</span><span class="stato">${fatta?'🔋':''}</span>${pall}
+      <span class="nome">${p.nome}</span></button>`;
+  });
+  if(cur>=0) html+=`<div id="razzoMappa" style="left:${POS[cur][0]-6}%;top:${POS[cur][1]+(POS[cur][1]>50?-10:12)}%">${svgRazzo()}</div>`;
+  if(S.finito) html+=`<button class="btn oro big" id="btnFineMappa">🏁 LA CARTA DELL'8</button>`;
+  $('#mapArea').innerHTML=html;
+  idrata($('#sMappa'));
+  $('#mapArea').querySelectorAll('.pianeta').forEach(b=>b.onclick=()=>{
+    ac(); const i=+b.dataset.i;
+    if(S.finito){ toast('🔋','MISSIONE GIÀ COMPIUTA!'); return; }
+    if(i<7 && S.fatte[i]>=2){ toast('🔋','QUESTA BATTERIA È GIÀ NEL RAZZO!'); return; }
+    if(i!==cur){ toast('🚀',`PRIMA ANDIAMO SU ${PIANETI[cur].nome}!`,true); return; }
+    cartaTurno(i);
+  });
+  if($('#btnFineMappa')) $('#btnFineMappa').onclick=vaiFine;
+  // caschi dei 15 cadetti
+  let c='<span class="lbl">CADETTI</span>';
+  for(let k=1;k<=TOT_CADETTI;k++){
+    const st = (k<=S.turno || S.finito) ? 'fatto' : (k===S.turno+1 ? 'corrente' : 'futuro');
+    c+=`<span class="c">${svgCasco(k,st)}</span>`;
+  }
+  $('#caschi').innerHTML=c;
+  if(primaVolta) parla('Ecco il sistema solare! Gli otto pianeti girano intorno al Sole. Il razzo ci aspetta sul pianeta numero uno, Mercurio. Tocca il pianeta per cominciare!');
+}
+
+/* ---------- chi tocca? ---------- */
+function cartaTurno(i){
+  const p=PIANETI[i];
+  if(i===7){
+    ovl(`<div style="width:16vh;height:16vh">${svgCasco(cadetto(),'corrente')}</div>
+      <h2>TOCCA AL CADETTO N. ${cadetto()}!</h2><p>PIANETA N. 8: ${p.nome}</p><p>${p.sfida}</p>
+      <button class="btn verde big" id="via">🚀 VIA!</button>`);
+    parla(`Tocca al cadetto numero ${cadetto()}! Siamo sull'ultimo pianeta: Nettuno.`);
+    $('#via').onclick=()=>{ chiudiOvl(); avviaSfida(7,1); };
+    return;
+  }
+  const cons = S.fatte[i]===0 ? 1 : 2;
+  ovl(`<div style="width:16vh;height:16vh">${svgCasco(cadetto(),'corrente')}</div>
+    <h2>TOCCA AL CADETTO N. ${cadetto()}!</h2><p>PIANETA N. ${i+1}: ${p.nome}</p><p style="color:var(--viola)">${p.sfida}</p>
+    <p class="nota">Maestra: scegli il livello (★ = consigliato per questo turno)</p>
+    <div class="row"><button class="btn verde big ${cons===1?'consigliato':''}" data-l="1">🚀 MISSIONE</button>
+    <button class="btn viola big ${cons===2?'consigliato':''}" data-l="2">🚀🚀 SUPER MISSIONE</button></div>`);
+  parla(`Tocca al cadetto numero ${cadetto()}! Pianeta ${p.nome.toLowerCase()}.`);
+  $('#ovl').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ chiudiOvl(); avviaSfida(i, +b.dataset.l); });
+}
+
+/* ---------- avvio sfida ---------- */
+let SFIDA={i:0, liv:1}, AIUTO=null, BASE_USATA=false;
+function avviaSfida(i, liv){
+  GEN++; zitto(); chiudiOvl();
+  SFIDA={i, liv}; AIUTO=null; BASE_USATA=false;
+  $('#toast').classList.remove('on');
+  const p=PIANETI[i];
+  mostra('sSfida');
+  const deco=$('#deco'); deco.dataset.bg='pianeta'+(i+1); deco.style.cssText=stilePianeta(i); idrata($('#sSfida'));
+  $('#hNum').textContent=i+1;
+  $('#hTitolo').innerHTML=`${p.sfida}<small>PIANETA ${p.nome}</small>`;
+  $('#hCadetto').innerHTML=`${svgCasco(cadetto(),'corrente')}<span class="lblCad"> CADETTO N. ${cadetto()}</span>`;
+  $('#hLivello').textContent = i===7 ? '' : (liv===1 ? '🚀' : '🚀🚀');
+  $('#btnBase').disabled=false;
+  perle(0,0);
+  $('#stage').innerHTML='';
+  SFIDE[p.tipo](liv, i);
+}
+function perle(fatte, tot){ $('#hPerle').innerHTML = Array.from({length:tot},(_,k)=>`<i class="${k<fatte?'on':''}"></i>`).join(''); }
+let ISTR='', ISTR_P=null;
+function istr(t, parlato=null){ ISTR=t; ISTR_P=parlato; $('#istr').textContent=t; if(S.autoLettura) parla(parlato||t); }
+function equip(t){ return `<div class="equip" id="equip">👩‍🚀 EQUIPAGGIO: ${t}</div>`; }
+function setEquip(t){ const e=$('#equip'); if(e) e.innerHTML=`👩‍🚀 EQUIPAGGIO: ${t}`; }
+$('#btnAscolta').onclick=()=>parla(ISTR_P||ISTR, true);
+$('#hMappa').onclick=()=>vaiMappa();
+$('#btnBase').onclick=()=>{
+  if(BASE_USATA) return;
+  BASE_USATA=true; $('#btnBase').disabled=true; SND.radar();
+  toast('📡','BASE CHIAMATA! SCEGLI UN COMPAGNO: TI DÀ UN SUGGERIMENTO ALL\'ORECCHIO.',false,2600);
+  parla('Base chiamata! Scegli un compagno: ti dà un suggerimento all\'orecchio.');
+  if(AIUTO) setTimeout(()=>{ if(AIUTO) AIUTO(); },900);
+};
+function tastierino(da, a, onPick){
+  const box=document.createElement('div'); box.className='tasti';
+  for(let n=da;n<=a;n++){ const b=document.createElement('button'); b.textContent=n; b.onclick=()=>{ ac(); onPick(n,b); }; box.appendChild(b); }
+  return box;
+}
+function sbaglio(el){ SND.ko(); if(el){ el.classList.remove('trema'); void el.offsetWidth; el.classList.add('trema'); } }
+async function successo(msg='MISSIONE COMPIUTA!'){
+  const g=GEN; SND.ok(); coriandoli(1400); toast('⭐',msg,false,1600);
+  await wait(1900); if(vivo(g)) turnoFinito();
+}
+
+/* ---------- gestione turni ---------- */
+function turnoFinito(){
+  const i=SFIDA.i; zitto(); GEN++;
+  const c=cadetto();
+  S.fatte[i]=Math.min(2,S.fatte[i]+1); S.turno++; salva();
+  if(S.fatte[i]>=2){ mostraBatteria(i, c); return; }
+  ovl(`<div style="font-size:11vh">⭐</div><h2>BRAVO, CADETTO N. ${c}!</h2><p>PER PRENDERE LA BATTERIA DI ${PIANETI[i].nome} SERVE ANCORA UN CADETTO.</p>
+    <button class="btn verde big" id="prossimo">➜ PROSSIMO CADETTO</button>`);
+  parla(`Bravo! Per prendere la batteria serve ancora un cadetto.`);
+  $('#prossimo').onclick=()=>cartaTurno(i);
+}
+function mostraBatteria(i, c){
+  const n=batterie(), mancano=8-n;
+  ovl(`<h2>🔋 BATTERIA N. ${n} RECUPERATA!</h2><p>BRAVO, CADETTO N. ${c}!</p>
+    <div class="battGrande" id="bg">${svgBatteria(n-1)}</div>
+    <p id="bTesto">ORA OTTO HA ${n} BATTERIE. QUANTE NE MANCANO PER ARRIVARE A 8?<br>MOSTRATELO CON LE DITA!</p>
+    <button class="btn oro big" id="bControlla">👀 CONTROLLA</button>
+    <button class="btn verde big hidden" id="bAvanti">➜ AVANTI</button>`);
+  setTimeout(()=>{ const b=$('#bg'); if(b){ b.innerHTML=svgBatteria(n); SND.carica(); } },700);
+  parla(`Batteria numero ${n} recuperata! Ora Otto ha ${n} batterie. Quante ne mancano per arrivare a otto? Mostratelo con le dita!`);
+  $('#bControlla').onclick=()=>{
+    $('#bg').innerHTML=svgBatteria(n, Array.from({length:mancano},(_,k)=>n+k));
+    const t = mancano===1 ? 'NE MANCA SOLO UNA!' : `NE MANCANO ${mancano}! ${n} E ${mancano} FANNO 8.`;
+    $('#bTesto').textContent=t; parla(t);
+    $('#bControlla').classList.add('hidden'); $('#bAvanti').classList.remove('hidden');
+  };
+  $('#bAvanti').onclick=()=>{
+    if(i===2 && !S.allarmi[0]){ S.allarmi[0]=true; salva(); allarme(0); }
+    else if(i===5 && !S.allarmi[1]){ S.allarmi[1]=true; salva(); allarme(1); }
+    else vaiMappa();
+  };
+}
+
+/* ---------- allarmi: sfide collettive da fare seduti ---------- */
+async function allarme(k){
+  const g=++GEN; SND.allarme();
+  if(k===0){
+    const n=pick([7,8,9]);
+    ovl(`<h2>🚨 ALLARME METEORITI! 🚨</h2><p id="aTesto">STANNO ARRIVANDO DEI METEORITI. TUTTI SEDUTI: CONTATELI A BASSA VOCE!</p>
+      <div class="meteore" id="met"></div><div class="row" id="aBtn"></div>`);
+    parla('Allarme meteoriti! Tutti seduti: contateli a bassa voce!');
+    await wait(4200); if(!vivo(g)) return;
+    const box=$('#met');
+    for(let j=0;j<n;j++){
+      const m=document.createElement('div'); m.className='meteora'; m.textContent='☄️';
+      const y=10+Math.random()*60; m.style.left='105%'; m.style.top=y+'%'; box.appendChild(m);
+      SND.tic(); await wait(60); m.style.left='-15%'; m.style.top=(y+20)+'%';
+      await wait(1150); if(!vivo(g)) return; m.remove();
+    }
+    $('#aTesto').textContent='QUANTI METEORITI SONO PASSATI? MOSTRATELO CON LE DITA!';
+    parla('Quanti meteoriti sono passati? Mostratelo con le dita!');
+    $('#aBtn').innerHTML='<button class="btn oro big" id="aCtrl">👀 CONTROLLA</button>';
+    $('#aCtrl').onclick=()=>{
+      box.innerHTML=`<div style="display:flex;gap:1vh;flex-wrap:wrap;justify-content:center;align-items:center;height:100%;padding:2vh">${Array.from({length:n},(_,j)=>`<div style="text-align:center;color:#fff;font-size:3vh"><div style="font-size:7vh">☄️</div>${j+1}</div>`).join('')}</div>`;
+      $('#aTesto').textContent=`ERANO ${n}! ${n===8?'PROPRIO 8!':(n<8?'UNO IN MENO DI 8.':'UNO IN PIÙ DI 8.')} SCUDI ATTIVATI!`;
+      parla($('#aTesto').textContent); SND.ok();
+      $('#aBtn').innerHTML='<button class="btn verde big" id="aOk">🗺️ ALLA MAPPA</button>'; $('#aOk').onclick=()=>vaiMappa();
+    };
+  } else {
+    ovl(`<h2>🚨 ALLARME: PROVA DI DECOLLO! 🚨</h2><p id="aTesto">PROVIAMO IL CONTO ALLA ROVESCIA. TUTTI SEDUTI, SOTTOVOCE, INSIEME A OTTO!</p>
+      <div class="numeriAllarme" id="aNum">8</div><div class="row" id="aBtn"><button class="btn oro big" id="aVia">▶ VIA!</button></div>`);
+    parla('Allarme! Prova di decollo. Proviamo il conto alla rovescia. Tutti seduti, sottovoce, insieme a Otto!');
+    $('#aVia').onclick=async()=>{
+      $('#aBtn').innerHTML='';
+      for(let n=8;n>=0;n--){ if(!vivo(g)) return; $('#aNum').textContent=n; SND.tic(); parla(String(n)); await wait(1100); }
+      if(!vivo(g)) return;
+      $('#aNum').textContent='🛡️'; $('#aTesto').textContent='PERFETTO! IL MOTORE È PRONTO. MANCANO SOLO GLI ULTIMI PIANETI!';
+      parla($('#aTesto').textContent); SND.ok();
+      $('#aBtn').innerHTML='<button class="btn verde big" id="aOk">🗺️ ALLA MAPPA</button>'; $('#aOk').onclick=()=>vaiMappa();
+    };
+  }
+}
+
+/* =====================================================================
+   LE SFIDE
+   ===================================================================== */
+const SFIDE = {};
+
+/* ---------- PIANETA 1 – MERCURIO: IL RADAR NEL BUIO ---------- */
+SFIDE.radar = function(liv){
+  const g=GEN;
+  const tot = liv===1 ? pick([6,7,8,8,9]) : pick([6,7,8,9,10]);
+  const nSassi = liv===1 ? 0 : 3;
+  const R_VH = liv===1 ? 15 : 10.5;
+  let fase='cerca', errori=0;
+  perle(0, liv===1 ? 2 : 3);
+  istr('MERCURIO È AL BUIO! MUOVI LA TORCIA CON IL DITO E TOCCA OGNI ALIENO CHE TROVI. QUANDO PENSI DI AVERLI TROVATI TUTTI, PREMI IL PULSANTE VERDE.');
+  $('#stage').innerHTML=`<div class="buio" id="buio"><div class="velo" id="velo"></div><div class="cerchioTorcia" id="ct"></div></div>
+    <div class="row" id="zona"><button class="btn verde big" id="finito">✔ LI HO TROVATI TUTTI!</button></div>
+    ${equip('AIUTATE IL CADETTO A NON DIMENTICARE NESSUN ANGOLO!')}`;
+  const buio=$('#buio'), velo=$('#velo'), ct=$('#ct');
+  const rr=buio.getBoundingClientRect();
+  const pos=sparsi(tot+nSassi, rr.width/rr.height, 17, [7,93],[11,89]);
+  const cols=shuffle(COL_ALIENI);
+  const O=[];
+  pos.forEach((p,k)=>{
+    const sasso=k>=tot, el=document.createElement('div');
+    el.className='ogg'; el.style.left=p[0]+'%'; el.style.top=p[1]+'%';
+    el.innerHTML = sasso ? svgRoccia('#64748b') : svgAlieno(cols[k%cols.length], 1+k%3);
+    buio.appendChild(el); O.push({el,sasso,trovato:false,x:p[0],y:p[1]});
+    el.addEventListener('pointerdown',e=>{ torcia(e); tocca(k); });
+  });
+  let tx=rr.width/2, ty=rr.height/2;
+  function disegnaVelo(){
+    if(fase!=='cerca'){ velo.style.background='transparent'; ct.style.display='none'; return; }
+    const R=R_VH*innerHeight/100;
+    velo.style.background=`radial-gradient(circle ${R}px at ${tx}px ${ty}px, rgba(4,8,28,0) 0, rgba(4,8,28,0) 60%, rgba(4,8,28,1) 100%)`;
+    ct.style.left=tx+'px'; ct.style.top=ty+'px'; ct.style.width=ct.style.height=(R*2)+'px';
+  }
+  function torcia(e){ const r=buio.getBoundingClientRect(); tx=e.clientX-r.left; ty=e.clientY-r.top; disegnaVelo(); }
+  buio.addEventListener('pointermove',torcia); buio.addEventListener('pointerdown',torcia);
+  disegnaVelo();
+  function tocca(k){
+    if(fase!=='cerca') return;
+    const o=O[k]; if(o.trovato) return;
+    o.trovato=true; o.el.classList.add('trovato');
+    if(o.sasso){ sbaglio(); toast('🪨','È UN SASSO, NON UN ALIENO!',true); return; }
+    SND.bip();
+  }
+  $('#finito').onclick=()=>{
+    const nascosti=O.filter(o=>!o.sasso && !o.trovato);
+    if(nascosti.length){
+      errori++; SND.radar(); toast('📡','BIP BIP! IL RADAR SENTE ANCORA QUALCUNO NASCOSTO!',true,2200);
+      parla('Bip bip! Il radar sente ancora qualcuno nascosto!');
+      if(errori>=2) lampeggia();
+      return;
+    }
+    accendi();
+  };
+  function lampeggia(){ O.filter(o=>!o.sasso && !o.trovato).forEach(o=>{ o.el.classList.remove('ping'); void o.el.offsetWidth; o.el.classList.add('ping'); }); }
+  AIUTO=()=>{ if(fase==='cerca') lampeggia(); else if(fase==='conta') numeri(); else mostraPosti(); };
+
+  function accendi(){
+    fase='conta'; errori=0; perle(1, liv===1?2:3); disegnaVelo(); SND.carica();
+    O.forEach(o=>{ if(o.sasso) o.el.style.opacity='.35'; });
+    if(liv===2) O.filter(o=>!o.sasso).forEach(o=>{
+      o.el.style.setProperty('--dx',(Math.random()*8-4).toFixed(1)+'vh'); o.el.style.setProperty('--dy',(Math.random()*8-4).toFixed(1)+'vh');
+      o.el.style.setProperty('--t',(1.6+Math.random()*1.4).toFixed(2)+'s'); o.el.classList.add('deriva'); });
+    istr(liv===1 ? 'LUCI ACCESE! QUANTI ALIENI HAI TROVATO? CONTALI CON CALMA E TOCCA IL NUMERO.'
+                 : 'LUCI ACCESE! ATTENTO: GLI ALIENI SI MUOVONO! QUANTI SONO? TOCCA IL NUMERO.');
+    setEquip('MOSTRATE LA RISPOSTA CON LE DITA, PRIMA CHE IL CADETTO TOCCHI!');
+    const z=$('#zona'); z.innerHTML='';
+    z.appendChild(tastierino(1,10,(n,b)=>{
+      if(n===tot){
+        b.classList.add('giusto'); SND.ok();
+        if(liv===1){ perle(2,2); successo(`SONO ${tot}! TUTTI TROVATI!`); }
+        else { perle(2,3); setTimeout(()=>{ if(vivo(g)) faseposti(); },1200); }
+      } else { errori++; b.classList.add('sbagliato'); sbaglio(b); toast('🤔','CONTA DI NUOVO, UNO ALLA VOLTA!',true); if(errori>=2) numeri(); }
+    }));
+  }
+  function numeri(){
+    O.filter(o=>!o.sasso).sort((a,b)=>a.x-b.x).forEach((o,k)=>{ if(!o.el.querySelector('.etich')) o.el.insertAdjacentHTML('beforeend',`<span class="etich">${k+1}</span>`); });
+  }
+  function faseposti(){
+    fase='posti'; errori=0;
+    istr('LA NAVETTA DI OTTO HA 8 POSTI. GLI ALIENI SONO POCHI, GIUSTI O TROPPI?');
+    setEquip('PENSATE: SONO MENO DI 8, PROPRIO 8 O PIÙ DI 8?');
+    const giusta = tot<8 ? 'pochi' : (tot===8 ? 'giusti' : 'troppi');
+    $('#zona').innerHTML=`<div class="row scelte"><button class="btn blu" data-s="pochi">😟 POCHI</button><button class="btn verde" data-s="giusti">👍 GIUSTI</button><button class="btn rosso" data-s="troppi">😮 TROPPI</button></div>`;
+    $('#zona').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+      ac();
+      if(b.dataset.s!==giusta){ errori++; sbaglio(b); toast('🤔','PENSA A 8 POSTI: GLI ALIENI SONO DI PIÙ O DI MENO?',true,2200); if(errori>=2) mostraPosti(); return; }
+      SND.ok();
+      if(giusta==='giusti'){ mostraPosti(); perle(3,3); successo('PROPRIO 8: LA NAVETTA È PIENA!'); return; }
+      faseQuanti();
+    });
+  }
+  function faseQuanti(){
+    fase='quanti'; errori=0;
+    const diff=Math.abs(tot-8);
+    istr(tot<8 ? 'GIUSTO, SONO POCHI! QUANTI ALIENI MANCANO PER RIEMPIRE GLI 8 POSTI?' : 'GIUSTO, SONO TROPPI! QUANTI ALIENI RESTANO SENZA POSTO?');
+    const z=$('#zona'); z.innerHTML='';
+    z.appendChild(tastierino(1,4,(n,b)=>{
+      if(n===diff){ b.classList.add('giusto'); mostraPosti(); perle(3,3); successo(tot<8?`NE MANCANO ${diff}!`:`NE AVANZANO ${diff}!`); }
+      else { errori++; b.classList.add('sbagliato'); sbaglio(b); toast('🤔','IMMAGINA GLI 8 POSTI E CONTA!',true); if(errori>=2) mostraPosti(); }
+    }));
+  }
+  let postiFatti=false;
+  function mostraPosti(){
+    if(postiFatti) return; postiFatti=true;
+    for(let s=0;s<8;s++) buio.insertAdjacentHTML('beforeend',`<div class="posto" style="left:${9+s*11.7}%;top:84%"></div>`);
+    const al=O.filter(o=>!o.sasso).sort((a,b)=>a.x-b.x);
+    al.forEach((o,k)=>{ o.el.classList.remove('deriva'); o.el.classList.add('vola');
+      if(k<8){ o.el.style.left=(9+k*11.7)+'%'; o.el.style.top='84%'; }
+      else { o.el.style.left=(80+(k-8)*9)+'%'; o.el.style.top='40%'; } });
+    O.filter(o=>o.sasso).forEach(o=>o.el.style.display='none');
+  }
+};
+
+/* ---------- PIANETA 2 – VENERE: LA PISTA A FORMA DI 8 ---------- */
+function puntiOtto(M){
+  const P=[];
+  for(let k=0;k<=M;k++){
+    const t=k/M*2*Math.PI, c=Math.cos(t), s2=Math.sin(2*t), sup=c>=0;
+    P.push([100-(sup?50:58)*s2, 142-(sup?112:126)*c]);
+  }
+  return P;
+}
+SFIDE.pista = function(liv){
+  const g=GEN;
+  const giri = liv===1
+    ? [{w:38,tol:26,frecce:true,punt:false,txt:'LA PISTA HA LA FORMA DEL NUMERO 8. METTI IL DITO SULLA NAVICELLA E GUIDALA SENZA USCIRE. SI PARTE IN ALTO E SI VA VERSO SINISTRA: SEGUI LE FRECCE!'},
+       {w:28,tol:20,frecce:true,punt:false,txt:'BRAVO! ORA LA PISTA È PIÙ STRETTA. DI NUOVO: SI PARTE IN ALTO E SI VA VERSO SINISTRA.'}]
+    : [{w:24,tol:17,frecce:true,punt:false,txt:'LA PISTA STRETTA HA LA FORMA DEL NUMERO 8. METTI IL DITO SULLA NAVICELLA E GUIDALA SENZA USCIRE. SEGUI LE FRECCE!'},
+       {w:22,tol:16,frecce:false,punt:true,txt:'ORA LA PISTA È FATTA SOLO DI PUNTINI E NON CI SONO PIÙ LE FRECCE. TI RICORDI DA CHE PARTE SI VA?'}];
+  let gi=0;
+  function giro(){
+    const G=giri[gi], M=180, P=puntiOtto(M);
+    let p=0, drag=false, errori=0, avvisoDir=false;
+    perle(gi,giri.length); istr(G.txt);
+    const d='M'+P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+    let frecce='';
+    if(G.frecce) [10,42,74,100,128,160].forEach(k=>{ const a=Math.atan2(P[k+1][1]-P[k][1],P[k+1][0]-P[k][0])*180/Math.PI;
+      frecce+=`<polygon points="7,0 -5,-6 -5,6" fill="#fff" opacity=".95" transform="translate(${P[k][0].toFixed(1)} ${P[k][1].toFixed(1)}) rotate(${a.toFixed(0)})"/>`; });
+    const a0=Math.atan2(P[3][1]-P[0][1],P[3][0]-P[0][0])*180/Math.PI;
+    $('#stage').innerHTML=`<div id="pistaBox"><svg id="pistaSvg" viewBox="10 -14 180 300">
+        <path d="${d}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="${G.w+8}" stroke-linecap="round" stroke-linejoin="round"/>
+        ${G.punt ? `<path d="${d}" fill="none" stroke="#e9d5ff" stroke-width="7" stroke-dasharray="0 11" stroke-linecap="round"/>`
+                 : `<path d="${d}" fill="none" stroke="#7c3aed" stroke-width="${G.w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+        ${frecce}
+        <polyline id="scia" points="" fill="none" stroke="#ffc83d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${P[0][0]}" cy="${P[0][1]}" r="12" fill="#22c55e" stroke="#fff" stroke-width="3"/>
+        <text id="partiQui" x="${P[0][0]}" y="${P[0][1]-24}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Arial">PARTI QUI</text>
+        <polygon points="0,-7 12,0 0,7" fill="#22c55e" transform="translate(${P[0][0]-22} ${P[0][1]}) rotate(${a0.toFixed(0)})"/>
+        <circle id="mano" r="9" fill="#ec4899" opacity="0"/>
+        <g id="nave">${svgNavetta()}</g>
+      </svg></div>${equip("DISEGNATE L'8 NELL'ARIA CON IL DITO, INSIEME AL CADETTO!")}`;
+    const svg=$('#pistaSvg');
+    function mettiNave(){
+      const k=Math.min(p,M-1), a=Math.atan2(P[k+1][1]-P[k][1],P[k+1][0]-P[k][0])*180/Math.PI;
+      $('#nave').setAttribute('transform',`translate(${P[p][0].toFixed(1)} ${P[p][1].toFixed(1)}) rotate(${a.toFixed(0)}) scale(1.1)`);
+      $('#scia').setAttribute('points',P.slice(0,p+1).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '));
+    }
+    mettiNave();
+    function pt(e){ const s=svg.createSVGPoint(); s.x=e.clientX; s.y=e.clientY; return s.matrixTransform(svg.getScreenCTM().inverse()); }
+    const dist=(q,k)=>Math.hypot(q.x-P[k][0],q.y-P[k][1]);
+    svg.addEventListener('pointerdown',e=>{
+      ac(); const q=pt(e);
+      if(dist(q,p)<=G.tol*1.9){ drag=true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} }
+      else toast('👆','METTI IL DITO SULLA NAVICELLA!',true,1300);
+    });
+    svg.addEventListener('pointermove',e=>{
+      if(!drag) return;
+      const q=pt(e);
+      let best=p, bd=dist(q,p);
+      for(let k=p+1;k<=Math.min(M,p+9);k++){ const dk=dist(q,k); if(dk<bd){bd=dk;best=k;} }
+      if(bd<=G.tol){ if(best>p){ p=best; mettiNave(); if(p%12===0) SND.click(); } if(p>=M) fineGiro(); return; }
+      let gd=1e9, gk=0; for(let k=0;k<=M;k++){ const dk=dist(q,k); if(dk<gd){gd=dk;gk=k;} }
+      if(gd>G.tol*1.45){
+        drag=false; errori++; sbaglio(); toast('💥','SEI USCITO DALLA PISTA! RIMETTI IL DITO SULLA NAVICELLA.',true,1800);
+        if(errori>=3) AIUTO();
+      } else if(p<8 && gk>M*0.7 && !avvisoDir){
+        avvisoDir=true; drag=false; sbaglio(); toast('↩️','DALL\'ALTRA PARTE! SI VA VERSO SINISTRA.',true,2000); parla('Dall\'altra parte! Si va verso sinistra.');
+      }
+    });
+    const stop=()=>{ drag=false; };
+    svg.addEventListener('pointerup',stop); svg.addEventListener('pointercancel',stop);
+    AIUTO=async()=>{
+      const m=$('#mano'); if(!m) return; const gg=GEN;
+      for(let k=p;k<=Math.min(M,p+90);k+=2){ if(!vivo(gg)||!m.isConnected) return; m.setAttribute('cx',P[k][0]); m.setAttribute('cy',P[k][1]); m.setAttribute('opacity','.9'); await wait(30); }
+      m.setAttribute('opacity','0');
+    };
+    let finito=false;
+    async function fineGiro(){
+      if(finito) return; finito=true; drag=false; p=M; mettiNave();
+      perle(gi+1,giri.length); SND.ok();
+      if(gi<giri.length-1){ toast('⭐','PISTA COMPLETATA!'); await wait(1600); if(!vivo(g)) return; gi++; giro(); return; }
+      const pq=$('#partiQui'); if(pq) pq.remove();
+      $('#pistaBox').insertAdjacentHTML('beforeend','<div class="fraseGrande" style="left:4%;top:40%">HAI SCRITTO<br>L\'8! ⭐</div>');
+      istr("HAI SCRITTO IL NUMERO 8! SI FA UNA S E POI SI TORNA SU, FINO IN CIMA. COME UN CERCHIO SOPRA UN CERCHIO!");
+      coriandoli(1600); await wait(4200); if(vivo(g)) turnoFinito();
+    }
+  }
+  giro();
+};
+
+/* ---------- PIANETI 3 e 7 – WORDWALL ---------- */
+SFIDE.ww = function(liv, i){
+  const p=PIANETI[i], chiave=p.ww;
+  // super missione: gioco Wordwall di livello 2, se c'è; altrimenti quello della missione
+  const link2=(S.links[chiave+'2']||'').trim(), link=(liv===2 && link2) ? link2 : (S.links[chiave]||'').trim();
+  const dati = chiave==='labirinto'
+    ? {testo:'NEL LABIRINTO DELLA TERRA CI SONO I MOSTRI! LA MAESTRA LEGGE LA DOMANDA: CORRI VERSO LA RISPOSTA GIUSTA SENZA FARTI PRENDERE.',
+       eq:'CONTATE SOTTOVOCE INSIEME AL CADETTO!'}
+    : {testo:'SU URANO CI SONO TANTE NUVOLE. GUIDA LA NAVICELLA DENTRO LE NUVOLE GIUSTE ED EVITA QUELLE SBAGLIATE!',
+       eq:'QUANDO VEDETE UNA NUVOLA GIUSTA, ALZATE IL POLLICE!'};
+  perle(0,1); istr(dati.testo);
+  $('#stage').innerHTML=`<div class="wwCard">
+    <div class="wwImg" data-bg="pianeta${i+1}" style="${stilePianeta(i)}"><span data-ico="pianeta${i+1}">${p.icona}</span></div>
+    ${equip(dati.eq)}
+    ${link?'':'<div class="avviso">MAESTRA: INSERISCI IL LINK WORDWALL NEL PANNELLO ⚙ (TASTO M)</div>'}
+    ${liv===2 && !link2 && link ? '<div class="avviso">MAESTRA: MANCA IL GIOCO DELLA SUPER MISSIONE, SI APRE QUELLO DELLA MISSIONE</div>' : ''}
+    <div class="row"><button class="btn blu big" id="apriWW" ${link?'':'disabled'}>▶ APRI IL GIOCO</button>
+    <button class="btn verde big" id="superata">✔ SFIDA SUPERATA</button></div></div>`;
+  idrata($('#stage'));
+  $('#apriWW').onclick=()=>{ window.open(link,'_blank','noopener'); };
+  $('#superata').onclick=()=>{ perle(1,1); successo('SFIDA SUPERATA!'); };
+};
+
+/* ---------- PIANETA 4 – MARTE: IL CRATERE ----------
+   Livello 1: le rocce cadono una alla volta e quelle rimaste restano sempre visibili.
+   Livello 2 (super missione): le rocce cadono tutte insieme; Otto AVVISA che arriva la tempesta di sabbia,
+   un conto alla rovescia lascia il tempo di contare le rocce rimaste, poi un'immagine della tempesta le copre.
+   La risposta è in due tempi: 1) quante ne sono RIMASTE (memoria)  2) quante sono CADUTE (8 meno le rimaste). */
+SFIDE.cratere = function(liv){
+  const g=GEN;
+  const ks=shuffle([1,2,3,4,5,6,7]).slice(0,3);
+  let gi=0;
+  function giro(){
+    const k=ks[gi], rimaste=8-k; let errori=0, fase='guarda';
+    perle(gi,3);
+    $('#stage').innerHTML=`<div class="marte" id="marte"><div class="cratere"></div></div><div class="row" id="zona"></div>${equip('CONTATE LE ROCCE INSIEME AL CADETTO!')}`;
+    const marte=$('#marte');
+    let pos;
+    if(liv===1) pos=[0,1,2,3,4,5,6,7].map(j=>[9+(j%4)*14, j<4?32:68]);
+    else { const r=marte.getBoundingClientRect(); pos=sparsi(8, r.width/r.height, 25, [7,50],[14,86]); /* rocce a sinistra: a destra ci sono il cartello e il cratere */ }
+    const R=pos.map((p,j)=>{ const el=document.createElement('div'); el.className='roccia'; el.style.left=p[0]+'%'; el.style.top=p[1]+'%'; el.innerHTML=svgRoccia(pick(['#7c2d12','#92400e','#78350f','#9a3412'])); marte.appendChild(el); return el; });
+    istr(gi===0 ? (liv===1 ? 'SU MARTE CI SONO 8 ROCCE. CONTIAMOLE! POI ARRIVA UNA TEMPESTA E ALCUNE ROCCE CADONO NEL CRATERE. GUARDA BENE!'
+                           : 'SU MARTE CI SONO 8 ROCCE. CONTIAMOLE! ATTENTO: IL VENTO È VELOCISSIMO E LE ROCCE CADONO TUTTE INSIEME NEL CRATERE!')
+                : 'DI NUOVO 8 ROCCE. PRONTO? ARRIVA UN ALTRO COLPO DI VENTO!');
+    $('#zona').innerHTML='<button class="btn oro big" id="tempesta">💨 VIA IL VENTO!</button>';
+    const cadute=shuffle([0,1,2,3,4,5,6,7]).slice(0,k);
+    $('#tempesta').onclick=async()=>{
+      ac(); $('#zona').innerHTML=''; setEquip('GUARDATE BENE QUANTE ROCCE RESTANO FUORI!');
+      const cadi=j=>{ const el=R[j]; el.style.left='80%'; el.style.top='60%'; el.style.transform='translate(-50%,-50%) scale(.35) rotate(400deg)'; el.classList.add('giu'); };
+      if(liv===1){ for(const j of cadute){ if(!vivo(g)) return; cadi(j); SND.rotola(); await wait(650); } }
+      else { cadute.forEach(cadi); SND.rotola(); await wait(1000); }
+      await wait(600); if(!vivo(g)) return;
+      if(liv===1) domandaCadute(); else memorizza();
+    };
+
+    /* --- livello 2: avviso + conto alla rovescia per memorizzare --- */
+    async function memorizza(){
+      fase='memorizza';
+      istr('ATTENZIONE! STA ARRIVANDO UNA TEMPESTA DI SABBIA CHE COPRIRÀ TUTTO. CONTA LE ROCCE RIMASTE FUORI E RICORDATI QUANTE SONO!');
+      setEquip('CONTATE SOTTOVOCE LE ROCCE RIMASTE E TENETELE A MENTE!');
+      marte.insertAdjacentHTML('beforeend','<div class="avvisoTempesta" id="avvisoT"><span>LA TEMPESTA ARRIVA TRA</span><b id="secT">8</b></div>');
+      $('#zona').innerHTML='<button class="btn verde big" id="pronto">👍 HO CONTATO, SONO PRONTO!</button>';
+      let fermato=false;
+      $('#pronto').onclick=()=>{ ac(); fermato=true; };
+      await wait(5500);                       // tempo per ascoltare l'avviso
+      for(let s=8;s>=1 && !fermato;s--){ if(!vivo(g)) return; const e=$('#secT'); if(e) e.textContent=s; SND.tic(); await wait(1000); }
+      if(!vivo(g)) return;
+      copri();
+    }
+    function copri(){
+      fase='coperto';
+      const a=$('#avvisoT'); if(a) a.remove();
+      marte.insertAdjacentHTML('beforeend',`<div class="tempestaSabbia" id="copertura"><div class="avatar" data-img="tempesta"></div><div class="scrittaT">TEMPESTA DI SABBIA!</div></div>`);
+      idrata(marte); SND.rotola(); SND.allarme();
+      domandaRimaste();
+    }
+    function domandaRimaste(){
+      fase='rimaste'; errori=0;
+      istr('LA SABBIA HA COPERTO TUTTO! TI RICORDI QUANTE ROCCE ERANO RIMASTE FUORI DAL CRATERE?');
+      setEquip('MOSTRATE CON LE DITA QUANTE ROCCE ERANO RIMASTE!');
+      const z=$('#zona'); z.innerHTML='';
+      z.appendChild(tastierino(0,8,(n,b)=>{
+        if(n!==rimaste){ errori++; b.classList.add('sbagliato'); sbaglio(b); toast('🤔','PROVA A RICORDARE… CHIUDI GLI OCCHI E RIPENSA ALLE ROCCE!',true,2300); if(errori>=2) AIUTO(); return; }
+        b.classList.add('giusto'); SND.bip();
+        toast('🧠',`BRAVO, NE ERANO RIMASTE ${rimaste}!`,false,1500);
+        setTimeout(()=>{ if(vivo(g)) domandaCadute(); },1300);
+      }));
+    }
+
+    /* --- domanda finale (tutti e due i livelli) --- */
+    function domandaCadute(){
+      fase='cadute'; errori=0;
+      istr(liv===1 ? 'QUANTE ROCCE SONO CADUTE NEL CRATERE? TOCCA IL NUMERO.'
+                   : `NE ERANO RIMASTE ${rimaste}. E ALLORA QUANTE ROCCE SONO CADUTE NEL CRATERE? PENSA: QUANTE NE MANCANO PER FARE 8?`);
+      setEquip('MOSTRATE LA RISPOSTA CON LE DITA, PRIMA CHE IL CADETTO TOCCHI!');
+      const z=$('#zona'); z.innerHTML='';
+      z.appendChild(tastierino(0,8,async(n,b)=>{
+        if(n!==k){ errori++; b.classList.add('sbagliato'); sbaglio(b);
+          toast('🤔', liv===1 ? 'CONTA LE ROCCE RIMASTE FUORI: QUANTE NE MANCANO PER FARE 8?' : `SE NE SONO RIMASTE ${rimaste}, QUANTE NE MANCANO PER FARE 8?`, true, 2300);
+          if(errori>=2) AIUTO(); return; }
+        b.classList.add('giusto'); SND.ok(); fase='fatto';
+        const cp=$('#copertura'); if(cp){ cp.style.opacity='0'; setTimeout(()=>cp.remove(),700); }
+        marte.querySelectorAll('.fantasma,.striscia8').forEach(f=>f.remove());
+        cadute.forEach(j=>{ const el=R[j]; el.classList.remove('giu'); el.classList.add('tornata'); el.style.left=pos[j][0]+'%'; el.style.top=pos[j][1]+'%'; el.style.transform='translate(-50%,-50%)'; });
+        marte.insertAdjacentHTML('beforeend',`<div class="somma">${rimaste} E ${k} FANNO 8</div>`);
+        parla(`Giusto! ${rimaste} e ${k} fanno otto.`);
+        perle(gi+1,3);
+        await wait(3200); if(!vivo(g)) return;
+        gi++; if(gi<3) giro(); else successo('TUTTE LE ROCCE CONTATE!');
+      }));
+    }
+    async function sbircia(){       // la base fa rivedere le rocce per 2 secondi
+      const cp=$('#copertura'); if(!cp) return;
+      cp.style.opacity='0'; toast('📡','LA BASE TI FA SBIRCIARE PER 2 SECONDI!',false,1800);
+      await wait(2000); if(vivo(g) && cp.isConnected && fase==='rimaste') cp.style.opacity='1';
+    }
+    function striscia(){            // 8 posti: quelli pieni sono le rocce rimaste
+      if(marte.querySelector('.striscia8')) return;
+      marte.insertAdjacentHTML('beforeend',`<div class="striscia8">${Array.from({length:8},(_,j)=>`<i class="${j<rimaste?'piena':''}"></i>`).join('')}</div>`);
+    }
+    AIUTO=()=>{
+      if(fase==='guarda'||fase==='memorizza'){ toast('👀','GUARDA BENE LE ROCCE CHE RESTANO FUORI!',false,1800); return; }
+      if(fase==='rimaste'){ sbircia(); return; }
+      if(fase==='cadute'){
+        if(liv===2){ striscia(); return; }
+        cadute.forEach(j=>{ if(!marte.querySelector(`.fantasma[data-j="${j}"]`)) marte.insertAdjacentHTML('beforeend',`<div class="fantasma" data-j="${j}" style="left:${pos[j][0]}%;top:${pos[j][1]}%"></div>`); });
+      }
+    };
+  }
+  giro();
+};
+
+/* ---------- PIANETA 5 – GIOVE: L'OTTAVO DELLA FILA ---------- */
+SFIDE.fila = function(liv){
+  const g=GEN;
+  const giri = liv===1
+    ? [{lato:'dx',t:8,n:10},{lato:'sx',t:8,n:10},{lato:pick(['dx','sx']),t:8,n:12}]
+    : (()=>{ const [a,b]=shuffle([7,9]);   // super missione: subito prima / subito dopo l'ottavo, poi due posti dopo
+        return [{lato:'sx',t:a,n:12},{lato:'dx',t:b,n:12},{lato:pick(['dx','sx']),t:10,n:12}]; })();
+  const TESTI = {8:"TOCCA L'OTTAVO ALIENO DELLA FILA. ATTENTO: SI COMINCIA A CONTARE DAL RAZZO!",
+                 9:"TOCCA L'ALIENO CHE VIENE SUBITO DOPO L'OTTAVO. SI CONTA DAL RAZZO!",
+                 7:"TOCCA L'ALIENO CHE VIENE SUBITO PRIMA DELL'OTTAVO. SI CONTA DAL RAZZO!",
+                 10:"TOCCA L'ALIENO CHE STA DUE POSTI DOPO L'OTTAVO. SI CONTA DAL RAZZO!"};
+  let gi=0;
+  function giro(){
+    const G=giri[gi]; let errori=0, fatto=false;
+    perle(gi,3);
+    const cols=shuffle(COL_ALIENI);
+    const alieni=Array.from({length:G.n},(_,q)=>`<button class="inFila" data-q="${q}" style="--da:${G.lato==='dx'?'-90vw':'90vw'};animation-delay:${(q*0.08).toFixed(2)}s">${svgAlieno(cols[q%cols.length],1+q%3)}<span class="ord hidden"></span></button>`);
+    const razzo=`<div class="razzoFila">${svgRazzo()}</div>`, fr=`<div class="freccia">${G.lato==='dx'?'➡️':'⬅️'}</div>`;
+    const fila = G.lato==='dx' ? alieni.reverse().join('')+fr+razzo : razzo+fr+alieni.join('');
+    $('#stage').innerHTML=`<div class="terreno"><div class="fila" id="fila">${fila}</div></div>${equip('CONTATE SOTTOVOCE: PRIMO, SECONDO, TERZO…')}`;
+    istr(TESTI[G.t]);
+    const bott=[...$('#fila').querySelectorAll('.inFila')];
+    const perQ=q=>bott.find(b=>+b.dataset.q===q);
+    function etich(q,testo){ const s=perQ(q).querySelector('.ord'); s.textContent=testo; s.classList.remove('hidden'); }
+    bott.forEach(b=>b.onclick=async()=>{
+      ac(); if(fatto) return;
+      const q=+b.dataset.q;
+      if(q!==G.t-1){
+        errori++; sbaglio(b); b.classList.add('sbagliato'); etich(q,(q+1)+'°');
+        toast('🙈',`QUESTO È IL ${ORD[q]}! CONTA DI NUOVO DAL RAZZO.`,true,2200); parla(`Questo è il ${ORD[q].toLowerCase()}! Conta di nuovo dal razzo.`);
+        setTimeout(()=>{ if(b.isConnected){ b.classList.remove('sbagliato'); b.querySelector('.ord').classList.add('hidden'); if(AIUTO_ON) etich(0,'1°'); } },2200);
+        if(errori>=2) AIUTO();
+        return;
+      }
+      fatto=true; b.classList.add('giusto'); SND.ok();
+      parla(ORD.slice(0,G.t).join(', ').toLowerCase()+'!');
+      for(let k=0;k<G.t;k++){ if(!vivo(g)) return; etich(k,(k+1)+'°'); SND.click(); await wait(420); }
+      perle(gi+1,3);
+      await wait(1400); if(!vivo(g)) return;
+      gi++; if(gi<3) giro(); else successo('HAI TROVATO IL POSTO GIUSTO NELLA FILA!');
+    });
+    AIUTO_ON=false;
+    AIUTO=()=>{ AIUTO_ON=true; etich(0,'1°'); etich(1,'2°'); toast('👆','IL PRIMO È QUELLO VICINO AL RAZZO!',false,2000); };
+  }
+  let AIUTO_ON=false;
+  giro();
+};
+
+/* ---------- PIANETA 6 – SATURNO: GLI ANELLI DEL NUMERO ---------- */
+SFIDE.anelli = function(liv){
+  const g=GEN;
+  const valori = liv===1 ? [0,1,2,3,4,5,6,7,8,9,10] : [10,9,8,7,6,5,4,3,2,1,0];
+  let altri;
+  if(liv===1){ do{ altri=shuffle([1,2,3,4,5,10]).slice(0,2); } while(Math.abs(altri[0]-altri[1])<2); }
+  else altri=shuffle([0,1,2,3,4,5,6,7,9,10]).slice(0,3);
+  const mancanti=[8,...altri];
+  const presenti=valori.filter(v=>!mancanti.includes(v));
+  const tessereVal=shuffle(liv===1 ? mancanti : [...mancanti, pick(presenti)]);
+  let sel=null, errori=0, fase='riempi', posti=mancanti.length;
+  perle(0,2);
+  istr(liv===1 ? 'SUGLI ANELLI DI SATURNO MANCANO DEI NUMERI. TOCCA UN NUMERO QUI SOTTO E POI IL SUO POSTO SULL\'ANELLO.'
+               : 'ATTENTO: SU QUESTI ANELLI I NUMERI VANNO ALL\'INDIETRO, COME IN UN CONTO ALLA ROVESCIA! TOCCA UN NUMERO E POI IL SUO POSTO.');
+  const arcoY=x=>24+40*(1-Math.pow((x-50)/46,2));
+  const xy=j=>{ const x=6+j*8.8; return [x, arcoY(x)]; };
+  let slots='';
+  valori.forEach((v,j)=>{ const [x,y]=xy(j), m=mancanti.includes(v);
+    slots+=`<button class="slot ${m?'vuoto':''}" data-v="${v}" data-j="${j}" style="left:${x}%;top:${y}%">${m?'?':v}</button>`; });
+  let arco=''; for(let j=0;j<=40;j++){ const x=6+j*2.2; arco+=(j?' L':'M')+x.toFixed(2)+' '+arcoY(x).toFixed(2); }
+  $('#stage').innerHTML=`<div id="anelli">
+      <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${arco}" fill="none" stroke="rgba(245,215,150,.85)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="saturno" data-bg="pianeta6"><span class="anello"></span></div>
+      ${slots}</div>
+    <div class="tessere" id="tessere">${tessereVal.map((v,k)=>`<button class="tessera" data-v="${v}" data-k="${k}">${v}</button>`).join('')}</div>
+    ${equip('DITE SOTTOVOCE I NUMERI DELL\'ANELLO, UNO DOPO L\'ALTRO!')}`;
+  idrata($('#stage'));
+  const slotEl=v=>$(`#anelli .slot[data-v="${v}"]`);
+  $('#tessere').querySelectorAll('.tessera').forEach(t=>t.onclick=()=>{
+    ac(); if(fase!=='riempi') return;
+    $('#tessere').querySelectorAll('.tessera').forEach(x=>x.classList.remove('sel'));
+    sel=t; t.classList.add('sel'); SND.click();
+  });
+  $('#anelli').querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
+    ac();
+    if(fase==='riempi'){
+      if(!s.classList.contains('vuoto')){ if(sel) toast('🪐','QUESTO POSTO È GIÀ PIENO!',true); return; }
+      if(!sel){ toast('👇','PRIMA TOCCA UN NUMERO QUI SOTTO!',true); return; }
+      const v=+sel.dataset.v;
+      if(+s.dataset.v!==v){
+        errori++; sbaglio(s);
+        if(presenti.includes(v)) toast('🧐',`IL ${v} C'È GIÀ SULL'ANELLO! CERCALO.`,true,2200);
+        else toast('🤔','NON VA LÌ! GUARDA IL NUMERO PRIMA E QUELLO DOPO.',true,2200);
+        if(errori>=2) AIUTO();
+        return;
+      }
+      s.classList.remove('vuoto'); s.textContent=v; if(v===8) s.classList.add('otto');
+      sel.remove(); sel=null; SND.bip(); posti--;
+      if(posti===0){ perle(1,2); setTimeout(()=>{ if(vivo(g)) fase2(); },900); }
+      return;
+    }
+    if(fase==='vicini'){
+      const v=+s.dataset.v;
+      if(liv===1){
+        // livello 1: prima il 7 (subito prima dell'8), poi il 9 (subito dopo)
+        if(v===8){ toast('🙂','QUESTO È L\'8! TOCCA IL SUO VICINO.',false); return; }
+        if(v!==attesi[0]){ errori++; sbaglio(s); toast('🤔','CERCA L\'8 E GUARDA CHI GLI STA ACCANTO!',true,2000); if(errori>=2) AIUTO(); return; }
+        s.classList.add('toccato'); attesi.shift(); SND.bip();
+        if(attesi.length){ istr('GIUSTO, PRIMA DELL\'8 C\'È IL 7! ORA TOCCA IL NUMERO CHE VIENE SUBITO DOPO L\'8.'); return; }
+        fase='fatto'; perle(2,2); successo('7, 8, 9: L\'8 STA IN MEZZO!');
+        return;
+      }
+      // livello 2 (anello al contrario): passo 1 = i numeri più grandi dell'8; passo 2 = dopo l'8 nel conto alla rovescia
+      if(passo===1){
+        if(v===8){ toast('🙂','QUESTO È L\'8! CERCA I NUMERI PIÙ GRANDI.',false); return; }
+        if(!attesi.includes(v)){
+          errori++; sbaglio(s);
+          toast('🤔', s.classList.contains('toccato') ? 'QUESTO L\'HAI GIÀ TROVATO!' : 'NO, È PIÙ PICCOLO DELL\'8! I PIÙ GRANDI VENGONO DOPO L\'8 QUANDO CONTI 1, 2, 3…', true, 2600);
+          if(errori>=2) AIUTO(); return; }
+        s.classList.add('toccato'); attesi=attesi.filter(x=>x!==v); SND.bip();
+        if(attesi.length){ istr('GIUSTO! CE N\'È ANCORA UNO PIÙ GRANDE DELL\'8: TROVALO!'); return; }
+        passo=2; errori=0; attesi=[7];
+        istr('BRAVO: 9 E 10 SONO PIÙ GRANDI DELL\'8! ORA PENSA AL CONTO ALLA ROVESCIA: 10, 9, 8… CHE NUMERO DICI DOPO L\'8? TOCCALO!');
+        setEquip('DITE SOTTOVOCE IL CONTO ALLA ROVESCIA: 10, 9, 8…');
+        return;
+      }
+      if(v!==7){ errori++; sbaglio(s); toast('🤔','PROVA A DIRE: 10, 9, 8… E POI?',true,2200); if(errori>=2) AIUTO(); return; }
+      s.classList.add('toccato'); SND.bip();
+      fase='fatto'; perle(2,2); successo('10, 9, 8, 7… IL CONTO ALLA ROVESCIA FUNZIONA!');
+    }
+  });
+  let attesi=[], passo=1;
+  function fase2(){
+    fase='vicini'; errori=0; passo=1;
+    $('#tessere').innerHTML='';
+    if(liv===1){
+      attesi=[7,9];
+      istr('ANELLO COMPLETO! ORA TOCCA IL NUMERO CHE VIENE SUBITO PRIMA DELL\'8.');
+      setEquip('INDICATE CON IL DITO I VICINI DELL\'8!');
+    } else {
+      attesi=[9,10];
+      istr('ANELLO COMPLETO! ORA TOCCA TUTTI I NUMERI PIÙ GRANDI DELL\'8.');
+      setEquip('PENSATE: QUALI NUMERI VENGONO DOPO L\'8 QUANDO CONTATE 1, 2, 3…?');
+    }
+  }
+  AIUTO=()=>{
+    let s=null;
+    if(fase==='riempi'){ s = sel ? slotEl(+sel.dataset.v) : slotEl(8); if(s && !s.classList.contains('vuoto')) s=slotEl(8); }
+    else if(fase==='vicini') s=slotEl(8);
+    if(s){ s.classList.remove('lampeggia'); void s.offsetWidth; s.classList.add('lampeggia'); }
+  };
+};
+
+/* ---------- PIANETA 8 – NETTUNO: IL CONTO ALLA ROVESCIA ---------- */
+SFIDE.finale = function(){
+  const g=GEN;
+  let atteso=8, errori=0, aiutoOn=false;
+  perle(0,1);
+  istr("È L'ULTIMO PIANETA! IL MOTORE SI ACCENDE CON IL CONTO ALLA ROVESCIA. TOCCA LE BOLLE: COMINCIA DALL'8 E TORNA INDIETRO, FINO ALLO 0.");
+  $('#stage').innerHTML=`<div class="slotConto" id="slotConto">${[8,7,6,5,4,3,2,1,0].map(()=>'<div></div>').join('')}</div>
+    <div class="campo" id="campo"></div>${equip('DITE SOTTOVOCE IL NUMERO CHE IL CADETTO DEVE CERCARE!')}`;
+  const campo=$('#campo'), r=campo.getBoundingClientRect();
+  const pos=sparsi(9, r.width/r.height, 24, [8,92],[16,84]);
+  const B=shuffle([0,1,2,3,4,5,6,7,8]).map((n,k)=>{
+    const el=document.createElement('button'); el.className='bolla'; el.textContent=n; campo.appendChild(el);
+    const ang=Math.random()*Math.PI*2, v=1.2+Math.random()*1.3;
+    const o={n,el,x:pos[k][0],y:pos[k][1],vx:Math.cos(ang)*v,vy:Math.sin(ang)*v*1.6,via:false};
+    el.onclick=()=>tocca(o); return o;
+  });
+  let t0=performance.now();
+  (function anima(now){
+    if(!vivo(g)) return;
+    const dt=Math.min(.05,(now-t0)/1000); t0=now;
+    B.forEach(o=>{ if(o.via) return;
+      o.x+=o.vx*dt; o.y+=o.vy*dt;
+      if(o.x<7||o.x>93){ o.vx*=-1; o.x=Math.max(7,Math.min(93,o.x)); }
+      if(o.y<14||o.y>86){ o.vy*=-1; o.y=Math.max(14,Math.min(86,o.y)); }
+      o.el.style.left=o.x+'%'; o.el.style.top=o.y+'%'; });
+    requestAnimationFrame(anima);
+  })(t0);
+  function evidenzia(){ B.forEach(o=>o.el.classList.toggle('giusta', aiutoOn && !o.via && o.n===atteso)); }
+  function tocca(o){
+    ac(); if(o.via) return;
+    if(o.n!==atteso){
+      errori++; sbaglio(o.el);
+      toast('🤔', atteso===8 ? 'SI COMINCIA DAL NUMERO PIÙ GRANDE!' : `DOPO IL ${atteso+1} VIENE…? CONTA ALL'INDIETRO!`, true, 2000);
+      if(errori>=2){ aiutoOn=true; evidenzia(); }
+      return;
+    }
+    o.via=true; o.el.remove(); SND.bip();
+    const slot=$('#slotConto').children[8-atteso]; slot.textContent=atteso; slot.classList.add('pieno');
+    parla(String(atteso));
+    atteso--; evidenzia();
+    if(atteso<0){ perle(1,1); SND.ok(); setTimeout(()=>{ if(vivo(g)) ottavaBatteria(); },1200); }
+  }
+  AIUTO=()=>{ aiutoOn=true; evidenzia(); };
+};
+function ottavaBatteria(){
+  GEN++; zitto();
+  const c=cadetto();
+  ovl(`<h2>🔋 L'OTTAVA BATTERIA!</h2><p>BRAVISSIMO, CADETTO N. ${c}!</p>
+    <div class="battGrande" id="bg">${svgBatteria(7)}</div>
+    <p>OTTO HA TUTTE E 8 LE BATTERIE. IL RAZZO È PRONTO!</p>
+    <button class="btn verde big" id="vaiConto">🚀 CONTO ALLA ROVESCIA!</button>`);
+  setTimeout(()=>{ const b=$('#bg'); if(b){ b.innerHTML=svgBatteria(8); SND.carica(); } },700);
+  parla('L\'ottava batteria! Otto ha tutte e otto le batterie. Il razzo è pronto!');
+  $('#vaiConto').onclick=contoRovescia;
+}
+async function contoRovescia(){
+  const g=++GEN; chiudiOvl(); zitto(); mostra('sConto');
+  const rz=$('#razzoConto'); rz.classList.remove('vola'); idrata($('#sConto'));
+  $('#scrittaConto').textContent='TUTTI INSIEME, AD ALTA VOCE!';
+  $('#numConto').textContent='8';
+  parla('Tutti insieme, ad alta voce!');
+  await wait(2600);
+  for(let n=8;n>=0;n--){ if(!vivo(g)) return; $('#numConto').textContent=n; SND.tic(); parla(String(n)); await wait(1200); }
+  if(!vivo(g)) return;
+  $('#numConto').textContent='✨'; $('#scrittaConto').textContent='DECOLLO!';
+  SND.decollo(); parla('Decollo!'); rz.classList.add('vola'); coriandoli(4000);
+  S.finito=true; S.turno=Math.max(S.turno,TOT_CADETTI); salva();
+  await wait(3800); if(!vivo(g)) return;
+  SND.fanfara(); vaiFine();
+}
+
+/* ---------- la carta d'identità del numero 8 ---------- */
+function vaiFine(){
+  GEN++; zitto(); chiudiOvl(); mostra('sFine'); idrata($('#sFine'));
+  const pall=`<div class="pallini8">${'<i></i>'.repeat(8)}</div>`;
+  const carte=[
+    ['<span style="color:#8b5cf6">8</span>','IL NUMERO 8'],
+    ['<span style="font-size:6.5vh;color:#ec4899">OTTO</span>','SI SCRIVE COSÌ'],
+    [pall,'8 PALLINI: 4 E 4'],
+    [`<div style="width:12vh;height:14vh" class="avatar">${svgOtto()}</div>`,'UN CERCHIO SOPRA UN CERCHIO'],
+    ['🕷️','IL RAGNO HA 8 ZAMPE'],
+    ['🐙','IL POLPO HA 8 TENTACOLI'],
+    ['🪐','IL SISTEMA SOLARE HA 8 PIANETI'],
+    ['<span style="font-size:6vh">7 → 8 → 9</span>','L\'8 VIENE DOPO IL 7 E PRIMA DEL 9']
+  ];
+  $('#carte8').innerHTML=carte.map(c=>`<div class="carta8"><div class="vis">${c[0]}</div><div class="txt">${c[1]}</div></div>`).join('');
+  const testo='Grazie cadetti! Con le mie otto batterie il razzo vola di nuovo. Ecco la carta d\'identità del numero otto. Il ragno ha otto zampe, il polpo ha otto tentacoli, il sistema solare ha otto pianeti. E l\'otto viene dopo il sette e prima del nove!';
+  parla(testo);
+  $('#btnAscoltaFine').onclick=()=>parla(testo,true);
+  const link=(S.links.memory||'').trim();
+  $('#btnBonus').disabled=!link;
+  $('#btnBonus').onclick=()=>{ if(link) window.open(link,'_blank','noopener'); };
+  $('#btnFineMappa2').onclick=()=>vaiMappa();
+}
+
+/* =====================================================================
+   PANNELLO DELLA MAESTRA
+   ===================================================================== */
+function pannello(){
+  ovl(`<div class="pannello col">
+    <h2>⚙ PANNELLO DELLA MAESTRA</h2>
+    <label>Link Wordwall – pianeta 3 «Terra», missione 🚀 (Inseguimento nel labirinto 1)</label>
+    <input type="text" id="lkL" value="${S.links.labirinto||''}" placeholder="https://wordwall.net/it/resource/...">
+    <label>Link Wordwall – pianeta 3 «Terra», super missione 🚀🚀 (Inseguimento nel labirinto 2)</label>
+    <input type="text" id="lkL2" value="${S.links.labirinto2||''}" placeholder="se vuoto si usa il gioco della missione">
+    <label>Link Wordwall – pianeta 7 «Urano», missione 🚀 (Aeroplano 1)</label>
+    <input type="text" id="lkA" value="${S.links.aeroplano||''}" placeholder="https://wordwall.net/it/resource/...">
+    <label>Link Wordwall – pianeta 7 «Urano», super missione 🚀🚀 (Aeroplano 2)</label>
+    <input type="text" id="lkA2" value="${S.links.aeroplano2||''}" placeholder="se vuoto si usa il gioco della missione">
+    <label>Link Wordwall – bonus finale (Memory)</label>
+    <input type="text" id="lkM" value="${S.links.memory||''}" placeholder="https://wordwall.net/it/resource/...">
+    <div class="row" style="justify-content:flex-start">
+      <label><input type="checkbox" id="ckVoce" ${S.voce?'checked':''}> Voce attiva</label>
+      <label><input type="checkbox" id="ckAuto" ${S.autoLettura?'checked':''}> Lettura automatica delle consegne</label>
+    </div>
+    ${voceDisponibile() ? `
+    <label>Voce di Otto</label>
+    <div class="row" style="justify-content:flex-start;flex-wrap:nowrap"><select id="selVoce" style="flex:1;font-size:2.2vh;padding:.8vh">${opzioniVoce()}</select><button class="btn blu" id="provaVoce">▶ PROVA</button></div>
+    <p class="nota">Le voci più naturali ci sono aprendo il gioco con <b>Microsoft Edge</b> e internet attivo (Diego, Giuseppe, Isabella o Elsa «Natural»). Voci italiane trovate su questo computer: ${VOCI_IT.length}.</p>` : ''}
+    <label>Vai direttamente a un pianeta (il turno va al prossimo cadetto):</label>
+    <div class="row vai" style="justify-content:flex-start">${[0,1,2,3,4,5,6,7].map(i=>`<button data-vai="${i}">${i+1}</button>`).join('')}</div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn verde" id="pSalva">💾 SALVA E CHIUDI</button>
+      <button class="btn oro" id="pSalta">⏭ SALTA IL TURNO IN CORSO</button>
+      <button class="btn blu" id="pFull">⛶ SCHERMO INTERO</button>
+      <button class="btn rosso" id="pReset">↺ RICOMINCIA DA CAPO</button>
+    </div>
+    <p class="nota">I progressi restano salvati in questo browser: se la pagina si chiude, alla riapertura compare «CONTINUA». Cadetto attuale: n. ${cadetto()} – batterie: ${batterie()} su 8.
+    Nella schermata di ogni sfida il pulsante «CHIAMA LA BASE» si usa una volta per turno: il cadetto sceglie un compagno che gli suggerisce e il gioco mostra un aiuto.</p>
+  </div>`);
+  const salvaP=()=>{ S.links.labirinto=$('#lkL').value.trim(); S.links.labirinto2=$('#lkL2').value.trim(); S.links.aeroplano=$('#lkA').value.trim(); S.links.aeroplano2=$('#lkA2').value.trim(); S.links.memory=$('#lkM').value.trim();
+    S.voce=$('#ckVoce').checked; S.autoLettura=$('#ckAuto').checked; if($('#selVoce')) S.voceOtto=$('#selVoce').value;
+    if(!S.voce) zitto(); salva(); aggiornaAscolta(); };
+  $('#pSalva').onclick=()=>{ salvaP(); chiudiOvl(); if($('#sSfida').classList.contains('on') && PIANETI[SFIDA.i].tipo==='ww') avviaSfida(SFIDA.i, SFIDA.liv); };
+  $('#pSalta').onclick=()=>{ salvaP(); chiudiOvl();
+    if($('#sSfida').classList.contains('on')){ if(SFIDA.i<7) turnoFinito(); else ottavaBatteria(); } };
+  if($('#provaVoce')) $('#provaVoce').onclick=()=>{ const old=S.voceOtto; S.voceOtto=$('#selVoce').value; parla('Ciao cadetti! Sono Otto, il robot delle stelle.',true); S.voceOtto=old; };
+  $('#pFull').onclick=()=>{ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} };
+  let conferma=false;
+  $('#pReset').onclick=e=>{ if(!conferma){ conferma=true; e.target.textContent='SICURA? TOCCA DI NUOVO'; return; }
+    const l=S.links, v={voce:S.voce,autoLettura:S.autoLettura,voceOtto:S.voceOtto}; S=Object.assign(statoNuovo(),v); S.links=l; salva(); chiudiOvl(); vaiMappa(); };
+  $('#ovl').querySelectorAll('[data-vai]').forEach(b=>b.onclick=()=>{ salvaP(); const i=+b.dataset.vai; chiudiOvl(); cartaTurno(i); });
+}
+function opzioniVoce(){
+  const auto=voceOtto();
+  const ord=VOCI_IT.slice().sort((a,b)=>(/Natural|Online/i.test(b.name)?1:0)-(/Natural|Online/i.test(a.name)?1:0));
+  return `<option value="">Automatica (consigliata) – ${auto?auto.name:'nessuna voce italiana'}</option>`+
+    ord.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}" ${v.name===S.voceOtto?'selected':''}>${v.name}</option>`).join('');
+}
+$('#btnMaestra').onclick=pannello;
+document.addEventListener('keydown',e=>{ if((e.key==='m'||e.key==='M') && !(e.target instanceof HTMLInputElement)) pannello(); });
+
+/* ---------- avvio ---------- */
+precarica();
+idrata(document);
+introInit();
+aggiornaAscolta();
+window.__escape = {S:()=>S, avviaSfida, vaiMappa, cartaTurno, allarme, contoRovescia, vaiFine, puntiOtto};
+</script>
+</body>
+</html>
