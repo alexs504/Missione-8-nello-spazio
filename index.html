@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MISSIONE OTTO – ESCAPE ROOM DEL NUMERO 8 (v3 – 30/11/2026)</title>
+<title>MISSIONE OTTO – ESCAPE ROOM DEL NUMERO 8 (v4 – 02/12/2026)</title>
 <!--
   ESCAPE ROOM «MISSIONE OTTO – IL ROBOT DELLE STELLE» – introduzione del numero 8 – classe prima
+  Versione 4 – 2 dicembre 2026: su Terra e Urano il gioco Wordwall segue il turno (primo cadetto gioco 1,
+  secondo cadetto gioco 2, un solo pulsante sulla carta del turno); Urano diventa «IL SURF NELLO SPAZIO».
   Versione 3 – 30 novembre 2026: link Wordwall già inseriti, con un gioco diverso per la super missione
   di Terra e Urano; immagini definitive (nomi in IMMAGINI).
   Versione 2 – 30 novembre 2026 (rispetto alla v1 del 27/11: barra in alto leggibile anche a finestra ridotta;
@@ -354,10 +356,10 @@ button{font-family:inherit;text-transform:uppercase;cursor:pointer;border:none}
    CONFIGURAZIONE – la maestra può modificare questi valori
    ===================================================================== */
 const LINK_WORDWALL = {
-  labirinto:  'https://wordwall.net/it/resource/125093533?wwmethod=link&wwref=tjipavxsh1me9vq1mgd7',  // Terra – missione (Inseguimento nel labirinto 1)
-  labirinto2: 'https://wordwall.net/it/resource/125093844?wwmethod=link&wwref=99ampjd209hobsql711t',  // Terra – super missione (Inseguimento nel labirinto 2)
-  aeroplano:  'https://wordwall.net/it/resource/125119527?wwmethod=link&wwref=elxwbaz1vqignhewbtuv',  // Urano – missione (Il surf nello spazio 1)
-  aeroplano2: '',   // Urano – super missione (Aeroplano 2): DA INSERIRE. Se resta vuoto si apre il gioco della missione
+  labirinto:  'https://wordwall.net/it/resource/125093533?wwmethod=link&wwref=tjipavxsh1me9vq1mgd7',  // Terra – gioco 1, primo cadetto
+  labirinto2: 'https://wordwall.net/it/resource/125093844?wwmethod=link&wwref=99ampjd209hobsql711t',  // Terra – gioco 2, secondo cadetto
+  aeroplano:  'https://wordwall.net/it/resource/125119527?wwmethod=link&wwref=elxwbaz1vqignhewbtuv',  // Urano – gioco 1, primo cadetto
+  aeroplano2: 'https://wordwall.net/it/resource/125120181?wwmethod=link&wwref=x2qssal3mxi0wvbjboyw',  // Urano – gioco 2, secondo cadetto
   memory:     'https://wordwall.net/it/resource/125122553?wwmethod=link&wwref=dgx6i6nddj4jg715d41o'   // bonus finale
 };
 const IMMAGINI = {   // file nella stessa cartella di questo HTML (nomi come nella cartella «Escape Room missione otto»)
@@ -377,9 +379,14 @@ const PIANETI = [
   {nome:'MARTE',    sfida:'IL CRATERE',                 tipo:'cratere', icona:'🪨', c1:'#ff9a6b', c2:'#a8341a', d:12},
   {nome:'GIOVE',    sfida:"L'OTTAVO DELLA FILA",        tipo:'fila',    icona:'👽', c1:'#f6dcb8', c2:'#ad6a35', d:18},
   {nome:'SATURNO',  sfida:'GLI ANELLI DEL NUMERO',      tipo:'anelli',  icona:'🪐', c1:'#f8e6aa', c2:'#bd8f35', d:15, anello:true},
-  {nome:'URANO',    sfida:'LA NAVICELLA TRA LE NUVOLE', tipo:'ww', ww:'aeroplano', icona:'☁️', c1:'#b8f6ff', c2:'#2aa9c0', d:14},
+  {nome:'URANO',    sfida:'IL SURF NELLO SPAZIO',       tipo:'ww', ww:'aeroplano', icona:'🏄', c1:'#b8f6ff', c2:'#2aa9c0', d:14},
   {nome:'NETTUNO',  sfida:'IL CONTO ALLA ROVESCIA',     tipo:'finale',  icona:'🚀', c1:'#7fb2ff', c2:'#1c3aa0', d:14}
 ];
+// nomi dei giochi Wordwall: il primo cadetto apre il gioco 1, il secondo il gioco 2
+const GIOCHI_WW = {
+  labirinto: ['IL LABIRINTO DEI MOSTRI 1', 'IL LABIRINTO DEI MOSTRI 2'],
+  aeroplano: ['IL SURF NELLO SPAZIO 1', 'IL SURF NELLO SPAZIO 2']
+};
 const POS = [[18,62],[25,32],[35,64],[46,32],[57,62],[69,30],[80,64],[91,34]];
 const TOT_CADETTI = 15;
 const ORD = ['PRIMO','SECONDO','TERZO','QUARTO','QUINTO','SESTO','SETTIMO','OTTAVO','NONO','DECIMO','UNDICESIMO','DODICESIMO'];
@@ -691,6 +698,15 @@ function cartaTurno(i){
     $('#via').onclick=()=>{ chiudiOvl(); avviaSfida(7,1); };
     return;
   }
+  if(p.tipo==='ww'){
+    const n = S.fatte[i]===0 ? 1 : 2, gioco = GIOCHI_WW[p.ww][n-1];
+    ovl(`<div style="width:16vh;height:16vh">${svgCasco(cadetto(),'corrente')}</div>
+      <h2>TOCCA AL CADETTO N. ${cadetto()}!</h2><p>PIANETA N. ${i+1}: ${p.nome}</p><p style="color:var(--viola)">GIOCO ${n} DI 2</p>
+      <button class="btn verde big" id="viaWW">▶ ${gioco}</button>`);
+    parla(`Tocca al cadetto numero ${cadetto()}! Pianeta ${p.nome.toLowerCase()}.`);
+    $('#viaWW').onclick=()=>{ chiudiOvl(); avviaSfida(i, n); };
+    return;
+  }
   const cons = S.fatte[i]===0 ? 1 : 2;
   ovl(`<div style="width:16vh;height:16vh">${svgCasco(cadetto(),'corrente')}</div>
     <h2>TOCCA AL CADETTO N. ${cadetto()}!</h2><p>PIANETA N. ${i+1}: ${p.nome}</p><p style="color:var(--viola)">${p.sfida}</p>
@@ -713,7 +729,7 @@ function avviaSfida(i, liv){
   $('#hNum').textContent=i+1;
   $('#hTitolo').innerHTML=`${p.sfida}<small>PIANETA ${p.nome}</small>`;
   $('#hCadetto').innerHTML=`${svgCasco(cadetto(),'corrente')}<span class="lblCad"> CADETTO N. ${cadetto()}</span>`;
-  $('#hLivello').textContent = i===7 ? '' : (liv===1 ? '🚀' : '🚀🚀');
+  $('#hLivello').textContent = i===7 ? '' : (p.tipo==='ww' ? `GIOCO ${liv}` : (liv===1 ? '🚀' : '🚀🚀'));
   $('#btnBase').disabled=false;
   perle(0,0);
   $('#stage').innerHTML='';
@@ -1023,19 +1039,20 @@ SFIDE.pista = function(liv){
 /* ---------- PIANETI 3 e 7 – WORDWALL ---------- */
 SFIDE.ww = function(liv, i){
   const p=PIANETI[i], chiave=p.ww;
-  // super missione: gioco Wordwall di livello 2, se c'è; altrimenti quello della missione
+  // liv qui è il numero del gioco: 1 per il primo cadetto, 2 per il secondo (se il gioco 2 manca si apre il gioco 1)
   const link2=(S.links[chiave+'2']||'').trim(), link=(liv===2 && link2) ? link2 : (S.links[chiave]||'').trim();
   const dati = chiave==='labirinto'
     ? {testo:'NEL LABIRINTO DELLA TERRA CI SONO I MOSTRI! LA MAESTRA LEGGE LA DOMANDA: CORRI VERSO LA RISPOSTA GIUSTA SENZA FARTI PRENDERE.',
        eq:'CONTATE SOTTOVOCE INSIEME AL CADETTO!'}
-    : {testo:'SU URANO CI SONO TANTE NUVOLE. GUIDA LA NAVICELLA DENTRO LE NUVOLE GIUSTE ED EVITA QUELLE SBAGLIATE!',
-       eq:'QUANDO VEDETE UNA NUVOLA GIUSTA, ALZATE IL POLLICE!'};
+    : {testo:'SU URANO SI FA SURF TRA LE STELLE! VOLA VERSO LE RISPOSTE GIUSTE ED EVITA QUELLE SBAGLIATE!',
+       eq:'QUANDO VEDETE UNA RISPOSTA GIUSTA, ALZATE IL POLLICE!'};
   perle(0,1); istr(dati.testo);
   $('#stage').innerHTML=`<div class="wwCard">
     <div class="wwImg" data-bg="pianeta${i+1}" style="${stilePianeta(i)}"><span data-ico="pianeta${i+1}">${p.icona}</span></div>
     ${equip(dati.eq)}
     ${link?'':'<div class="avviso">MAESTRA: INSERISCI IL LINK WORDWALL NEL PANNELLO ⚙ (TASTO M)</div>'}
-    ${liv===2 && !link2 && link ? '<div class="avviso">MAESTRA: MANCA IL GIOCO DELLA SUPER MISSIONE, SI APRE QUELLO DELLA MISSIONE</div>' : ''}
+    <div style="font-size:4vh;font-weight:900;color:var(--viola)">${GIOCHI_WW[chiave][liv-1]}</div>
+    ${liv===2 && !link2 && link ? '<div class="avviso">MAESTRA: MANCA IL LINK DEL GIOCO 2, SI APRE IL GIOCO 1</div>' : ''}
     <div class="row"><button class="btn blu big" id="apriWW" ${link?'':'disabled'}>▶ APRI IL GIOCO</button>
     <button class="btn verde big" id="superata">✔ SFIDA SUPERATA</button></div></div>`;
   idrata($('#stage'));
@@ -1404,14 +1421,14 @@ function vaiFine(){
 function pannello(){
   ovl(`<div class="pannello col">
     <h2>⚙ PANNELLO DELLA MAESTRA</h2>
-    <label>Link Wordwall – pianeta 3 «Terra», missione 🚀 (Inseguimento nel labirinto 1)</label>
+    <label>Link Wordwall – pianeta 3 «Terra», gioco 1 – primo cadetto (Il labirinto dei mostri 1)</label>
     <input type="text" id="lkL" value="${S.links.labirinto||''}" placeholder="https://wordwall.net/it/resource/...">
-    <label>Link Wordwall – pianeta 3 «Terra», super missione 🚀🚀 (Inseguimento nel labirinto 2)</label>
-    <input type="text" id="lkL2" value="${S.links.labirinto2||''}" placeholder="se vuoto si usa il gioco della missione">
-    <label>Link Wordwall – pianeta 7 «Urano», missione 🚀 (Aeroplano 1)</label>
+    <label>Link Wordwall – pianeta 3 «Terra», gioco 2 – secondo cadetto (Il labirinto dei mostri 2)</label>
+    <input type="text" id="lkL2" value="${S.links.labirinto2||''}" placeholder="se vuoto si usa il gioco 1">
+    <label>Link Wordwall – pianeta 7 «Urano», gioco 1 – primo cadetto (Il surf nello spazio 1)</label>
     <input type="text" id="lkA" value="${S.links.aeroplano||''}" placeholder="https://wordwall.net/it/resource/...">
-    <label>Link Wordwall – pianeta 7 «Urano», super missione 🚀🚀 (Aeroplano 2)</label>
-    <input type="text" id="lkA2" value="${S.links.aeroplano2||''}" placeholder="se vuoto si usa il gioco della missione">
+    <label>Link Wordwall – pianeta 7 «Urano», gioco 2 – secondo cadetto (Il surf nello spazio 2)</label>
+    <input type="text" id="lkA2" value="${S.links.aeroplano2||''}" placeholder="se vuoto si usa il gioco 1">
     <label>Link Wordwall – bonus finale (Memory)</label>
     <input type="text" id="lkM" value="${S.links.memory||''}" placeholder="https://wordwall.net/it/resource/...">
     <div class="row" style="justify-content:flex-start">
